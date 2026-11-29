@@ -149,7 +149,7 @@
   // 예약 중인 영상은 공개된 뒤에 넣는다.
   var VIDEOS = {
     'audit-check': [['na1372CT4-Y', '외부감사 대상 기준 2026']],
-    'audit-schedule': [['McScgpfc9N8', '외부감사 일정 2027']],
+    'audit-schedule': [['g00Jzp8dk9s', '외부감사 일정 2027']],
     'icfr-check': [['Uwb2920JhAg', '내부회계관리제도 적용 대상']],
     'audit-designation': [['H9MOvR5-oaA', '감사인 지정 대상']],
     'governance': [['dOBL4-aVnT8', '상근감사·감사위원회 설치 의무']],
@@ -172,7 +172,7 @@
     'inherit-gift': [['N-85bgrYViY', '상속세 과세표준 20억이면 얼마?'], ['18M7hatx9vQ', '자녀 증여세 2026']],
     'loan-interest': [['MzhaOL9z0XE', '가지급금 인정이자 2026'], ['S0-5yQ5UiAA', '대표 가지급금 1억, 이자 안 내면? (창업자 재무 과외)']],
     'capital-impairment': [['ivgUEVG_81o', '자본잠식 뜻과 계산법'], ['pw_ysXnu3Do', '파라타항공 분기 손실 494억→184억 (공시 해설)']],
-    'corp-vs-personal': [['8NN1tXzkNkw', '이익 3억, 법인이 유리할까?'], ['jC5iZJCLVFM', '법인 vs 개인사업자 세금 비교']],
+    'corp-vs-personal': [['8NN1tXzkNkw', '이익 3억, 법인이 유리할까?'], ['aBedt0ODG8w', '법인 vs 개인사업자 세금 비교']],
     'tax-calendar': [['FyX-kP1hA-o', '법인 세무 신고 일정']],
     'tax-sme': [['HfS9aiG3qFM', '세법상 중소기업 기준']],
     'sme-check': [['e7Vk-_Ksy6M', '중소기업 기준 2026']],
