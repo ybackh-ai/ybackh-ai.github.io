@@ -174,7 +174,7 @@
     'capital-impairment': [['ivgUEVG_81o', '자본잠식 뜻과 계산법'], ['pw_ysXnu3Do', '파라타항공 분기 손실 494억→184억 (공시 해설)']],
     'corp-vs-personal': [['8NN1tXzkNkw', '이익 3억, 법인이 유리할까?'], ['aBedt0ODG8w', '법인 vs 개인사업자 세금 비교']],
     'tax-calendar': [['FyX-kP1hA-o', '법인 세무 신고 일정']],
-    'tax-sme': [['HfS9aiG3qFM', '세법상 중소기업 기준']],
+    'tax-sme': [['2wZAvtN4hsE', '세법상 중소기업 기준']],
     'sme-check': [['e7Vk-_Ksy6M', '중소기업 기준 2026']],
     'venture-check': [['Vhf5XfDCjOE', '벤처기업 확인 요건']],
     'distributable-profit': [['T6UDP5nVPFs', '배당가능이익 계산법']],
