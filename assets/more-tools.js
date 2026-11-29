@@ -27,7 +27,7 @@
       if (r.giftRisk) risks.push('증여세' + (r.giftAmount ? ' (증여재산가액 ' + won(r.giftAmount) + ')' : ''));
       var body = table([
         ['시가와 거래가 차이', won(r.diff) + ' (' + n(r.diffPct) + '%, ' + (r.low ? '저가' : '고가') + ')', true],
-        ['부당행위 기준금액 min(3억, 시가 5%)', won(r.corpThreshold)],
+        ['부당행위 기준금액 min(3억, 시가 5%)', r.corpThreshold ? won(r.corpThreshold) : '상장주식은 기준 없음'],
         ['법인세 부당행위계산', r.corpRisk ? '해당 가능' : '해당 없음'],
         ['양도소득세 부당행위계산', r.incomeRisk ? '해당 가능' : '해당 없음'],
         ['증여세 기준금액', r.giftApplies ? won(r.giftThreshold) : '이익을 본 쪽이 법인 → 해당 없음'],
