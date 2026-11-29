@@ -16,7 +16,7 @@
         { type: 'select', id: 'sellerType', label: '양도자(파는 쪽)', options: [['person', '개인'], ['corp', '법인']] },
         { type: 'select', id: 'buyerType', label: '양수자(사는 쪽)', options: [['person', '개인'], ['corp', '법인']] }] },
       { type: 'radio', id: 'related', label: '두 당사자가 특수관계인인가요?', options: [['yes', '예 (친족, 임원, 30% 이상 출자 법인 등)'], ['no', '아니오']] },
-      { type: 'check', id: 'listedMarket', label: '상장주식을 증권시장에서 장내 거래했습니다' }
+      { type: 'check', id: 'listedMarket', label: '상장주식을 증권시장에서 장내 거래했습니다(시간외시장 제외)' }
     ],
     run: function (v) {
       var r = window.RelatedPartyRules.fairPrice({ price: v.price, fair: v.fair, sellerType: v.sellerType, buyerType: v.buyerType, related: yes(v.related), listedMarket: v.listedMarket });
@@ -30,7 +30,7 @@
         ['부당행위 기준금액 min(3억, 시가 5%)', r.corpThreshold ? won(r.corpThreshold) : '상장주식은 기준 없음'],
         ['법인세 부당행위계산', r.corpRisk ? '해당 가능' : '해당 없음'],
         ['양도소득세 부당행위계산', r.incomeRisk ? '해당 가능' : '해당 없음'],
-        ['증여세 기준금액', r.giftApplies ? won(r.giftThreshold) : '이익을 본 쪽이 법인 → 해당 없음'],
+        ['증여세 기준금액', r.giftExcluded === 'listed' ? '장내 거래 상장주식 → 증여세 제외' : r.giftExcluded === 'corp' ? '이익을 본 쪽이 법인 → 해당 없음' : won(r.giftThreshold)],
         ['증여재산가액(추정)', won(r.giftAmount), true]]);
       return { r: r, cls: risks.length ? 'target' : 'not-target', title: risks.length ? '세무상 문제가 될 수 있는 거래입니다' : '시가 기준을 벗어나지 않는 것으로 보입니다',
         sub: risks.length ? risks.join(' · ') : '차이 ' + won(r.diff), body: body, topic: 'tax', label: '주식 거래가격 검토 상담 신청' };

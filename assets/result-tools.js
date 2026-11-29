@@ -184,7 +184,7 @@
     'safe-conversion': [['i9VvLNNMRuo', 'SAFE 투자 전환 주식수'], ['g8YU4whirZI', 'SAFE 캡·할인 (창업자 재무 과외)']],
     'dcf': [['mswv7VT3UTE', 'DCF vs 유사기업 멀티플']],
     'multiples': [['mswv7VT3UTE', 'DCF vs 유사기업 멀티플']],
-    'related-price': [['_uYqKELnh8I', '특수관계인 주식 거래 시가']],
+    'related-price': [['XuTj4Ie9wtc', '특수관계인 주식 거래 시가']],
     'related-party': [['20sUdLg9cSA', '특수관계인 범위']],
     'equity-bridge': [['HIEGwhE4KE0', '기업가치 150억이면 주식값도 150억?'], ['83hnFxzAtnY', '회사 가치 300억, 주주 몫은?']],
     'valuation-needs': [['tVtXaagsKEQ', '회사 주식 평가, 어떤 걸 받아야 할까?']],
@@ -261,13 +261,25 @@
     var forms = [].filter.call(document.querySelectorAll('main form'), function (x) { return !x.closest('#result') && x.id !== 'contact-form'; });
     return forms[0] || null;
   }
-  function fieldKey(el) { return el.id || el.name || ''; }
+  // id·name이 없는 표 입력칸(대손충당금 연령표, 퇴직급여 직원 행)은 '.클래스:순번'으로 구분한다.
+  function fieldKey(el) {
+    if (el.id || el.name) return el.id || el.name;
+    var c = el.classList[0];
+    return c && el.form ? '.' + c + ':' + [].indexOf.call(el.form.querySelectorAll('.' + c), el) : '';
+  }
+  // 같은 name을 쓰는 체크박스 묶음(관계 선택 등)은 name 하나로는 저장이 안 되어 고른 값 목록('c:name')으로 담는다.
+  function checkGroup(f, el) {
+    if (el.type !== 'checkbox' || el.id || !el.name) return null;
+    var g = f.querySelectorAll('input[type="checkbox"][name="' + el.name + '"]');
+    return g.length > 1 ? g : null;
+  }
   function collect() {
     var f = theForm(); if (!f) return null;
     var out = {};
     [].forEach.call(f.querySelectorAll('input, select, textarea'), function (el) {
       var k = fieldKey(el); if (!k || el.type === 'file' || el.type === 'submit' || el.type === 'button') return;
-      if (el.type === 'checkbox') out[k] = el.checked ? 1 : 0;
+      if (checkGroup(f, el)) { var c = out['c:' + k] || (out['c:' + k] = []); if (el.checked) c.push(el.value); }
+      else if (el.type === 'checkbox') out[k] = el.checked ? 1 : 0;
       else if (el.type === 'radio') { if (el.checked) out['r:' + el.name] = el.value; }
       else if (el.value !== '') out[k] = el.value;
     });
@@ -282,9 +294,18 @@
     if (!shared) return;
     var f = theForm(); if (!f) return;
     var data = shared; shared = null;
+    // 퇴직급여: 링크를 만든 화면의 직원 행 수만큼 먼저 늘린다(일부 행만 되살아나면 합계가 틀림)
+    var add = f.querySelector('#rt-add');
+    if (add) Object.keys(data).forEach(function (key) {
+      var m = /^\.rt-[a-z]+:(\d{1,3})$/.exec(key);
+      while (m && f.querySelectorAll('.rt-w').length <= +m[1]) add.click();
+    });
     [].forEach.call(f.querySelectorAll('input, select, textarea'), function (el) {
-      var k = fieldKey(el);
-      if (el.type === 'radio') { if (('r:' + el.name) in data) el.checked = (data['r:' + el.name] === el.value); }
+      var k = fieldKey(el), g = checkGroup(f, el);
+      if (g && ('c:' + k) in data) el.checked = data['c:' + k].indexOf(el.value) >= 0;
+      // 예전 링크: 묶음의 마지막 칸 상태만 담겼으므로 그 칸만 되살린다(전체를 켜지 않음)
+      else if (g && el !== g[g.length - 1]) return;
+      else if (el.type === 'radio') { if (('r:' + el.name) in data) el.checked = (data['r:' + el.name] === el.value); }
       else if (k && k in data) { if (el.type === 'checkbox') el.checked = !!data[k]; else el.value = data[k]; }
       else return;
       el.dispatchEvent(new Event('input', { bubbles: true }));

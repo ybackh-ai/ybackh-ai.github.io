@@ -47,9 +47,10 @@
     // 증여세: 이익을 본 쪽이 개인일 때 (저가 → 양수자, 고가 → 양도자)
     var beneficiary = low ? buyer : seller;
     r.giftApplies = !listed && diff > 0 && beneficiary === 'person';
+    r.giftExcluded = listed ? 'listed' : beneficiary === 'corp' && diff > 0 ? 'corp' : null;
     r.giftAmount = 0;
     if (r.giftApplies && diff >= r.giftThreshold) r.giftAmount = Math.max(0, diff - (related ? r.giftThreshold : T.giftFixed));
-    r.giftRisk = r.giftApplies && diff >= r.giftThreshold;
+    r.giftRisk = r.giftAmount > 0; // 차액이 공제액 이하면 증여재산가액이 없음(법 §35, 영 §26)
 
     r.basis.push('법인세: 「법인세법 시행령」 제88조제3항 — 시가와 거래가의 차액이 3억원 이상이거나 시가의 5% 이상이면 부당행위계산 부인 대상 (' + (listed ? '상장주식은 이 기준 없이 적용, 같은 조 제4항' : '기준 ' + r.corpThreshold.toLocaleString('ko-KR') + '원') + ')');
     r.basis.push('양도소득세: 「소득세법 시행령」 제167조제3항 — 특수관계인에게 저가 양도·고가 취득, 같은 3억원·5% 기준(상장주식은 기준 없음, 같은 조 제7항)');
