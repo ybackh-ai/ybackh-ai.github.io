@@ -213,7 +213,7 @@
     'annual-leave': [['siBuh4c5SZs', '퇴사 직원 미사용 연차수당 (창업자 재무 과외)']],
     'unused-leave': [['siBuh4c5SZs', '퇴사 직원 미사용 연차수당 (창업자 재무 과외)']],
     'net-salary': [['C1yz1Py7k4A', '연봉 5천 실수령액 2026']],
-    'severance-pay': [['Q7BZdvO1ThE', '5년 다닌 직원 퇴직금 (창업자 재무 과외)']],
+    'severance-pay': [['ToufaG9vQs0', '5년 다닌 직원 퇴직금 (창업자 재무 과외)']],
     'sme-employee-tax': [['pNZichAliOk', '청년 직원 소득세 90% 감면 (창업자 재무 과외)']],
     'exit-waterfall': [['MgTVYO7H88o', '드래그얼롱·태그얼롱 (창업자 재무 과외)'], ['Gigc01bhcn4', '청산우선권, 100억에 팔면 창업자 몫은? (창업자 재무 과외)'], ['vYAw9UAwBLI', '왓츠앱 창업자는 얼마 받았나 (엑싯 정산서)']],
     'cap-table': [['HKSDkSvvmMY', '투자 세 번 받으면 창업자 지분은? (창업자 재무 과외)']],
