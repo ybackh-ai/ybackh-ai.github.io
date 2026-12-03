@@ -64,6 +64,12 @@
     if (head) head.insertAdjacentHTML('afterbegin', '<a class="page-group" href="index.html#g' + (i + 1) + '">' + g.group.replace(/ \(.*\)$/, '') + '</a>');
   });
 
+  // 상단 메뉴 5번째 「영상」(2026-12-03 운영자): 232개 페이지 HTML 대신 여기서 한 번에 넣음
+  var std = document.querySelector('.nav a[href="standards.html"]');
+  if (std && !document.querySelector('.nav a[href="youtube.html"]')) {
+    std.insertAdjacentHTML('afterend', '<a href="youtube.html"' + (here === 'youtube.html' ? ' aria-current="page"' : '') + '>영상</a>');
+  }
+
   var link = document.querySelector('.nav a[href="index.html#tools"]');
   if (!link) return;
 
