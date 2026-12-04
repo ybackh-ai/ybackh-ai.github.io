@@ -67,6 +67,8 @@ img { max-width: 100%; }
 .nav a { color: var(--ink-soft); text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: 15px; }
 .nav a:hover, .nav a[aria-current='page'] { background: var(--bg); color: var(--ink); }
 .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nav a[href="contact.html"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; } /* 2026-12-04 상담 신청을 주 버튼으로(Impeccable 점검 F1) */
+.nav a[href="contact.html"]:hover, .nav a[href="contact.html"][aria-current='page'] { background: var(--accent); color: var(--accent-ink); filter: brightness(.88); }
 @media (max-width: 420px) { .nav { gap: 0; } .nav a { padding: 8px 6px; font-size: 14px; } } /* 메뉴 5개를 375px 한 줄에 */
 
 /* 첫 화면 '지금 챙길 기한' */
