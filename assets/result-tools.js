@@ -8,6 +8,38 @@
   // 카카오톡 채널 1:1 채팅 (2026-11-11 개설, 채널명 CPA TOOL). 일반 링크만 쓰고 카카오 스크립트는 넣지 않는다.
   var KAKAO_CHAT = 'https://pf.kakao.com/_xgxfENX/chat';
   var RELATED = {
+    // fun:start (쓸데있는 계산기, make_fun_pages.py가 만듦)
+    'money-then-now': [['price-then-now.html', '그때 짜장면값'], ['birth-year-prices.html', '내가 태어난 해 물가'], ['stock-then.html', '그때 그 주식 샀다면']],
+    'stock-then': [['money-then-now.html', '그 시절 돈, 지금 얼마'], ['house-then.html', '그때 그 집 샀다면'], ['rule-72.html', '72의 법칙']],
+    'house-then': [['money-then-now.html', '그 시절 돈, 지금 얼마'], ['stock-then.html', '그때 그 주식 샀다면'], ['home-sale-tax.html', '1주택 양도세']],
+    'price-then-now': [['money-then-now.html', '그 시절 돈, 지금 얼마'], ['birth-year-prices.html', '내가 태어난 해 물가'], ['coffee-savings.html', '커피값 모으면']],
+    'birth-year-prices': [['money-then-now.html', '그 시절 돈, 지금 얼마'], ['price-then-now.html', '그때 짜장면값'], ['age-average.html', '내 나이 평균 연봉·자산']],
+    'salary-rank': [['asset-rank.html', '내 자산은 상위 몇 %'], ['age-average.html', '내 나이 평균 연봉·자산'], ['net-salary.html', '연봉 실수령액']],
+    'asset-rank': [['salary-rank.html', '내 연봉은 상위 몇 %'], ['age-average.html', '내 나이 평균 연봉·자산'], ['save-100m.html', '1억 모으기']],
+    'age-average': [['salary-rank.html', '내 연봉은 상위 몇 %'], ['asset-rank.html', '내 자산은 상위 몇 %'], ['lifetime-earnings.html', '평생 버는 돈']],
+    'lifetime-earnings': [['age-average.html', '내 나이 평균 연봉·자산'], ['fire-target.html', '조기 은퇴 목표 금액'], ['net-salary.html', '연봉 실수령액']],
+    'coffee-savings': [['quit-savings.html', '담배·술값 끊으면'], ['subscription-cost.html', '구독료 1년 합계'], ['save-100m.html', '1억 모으기']],
+    'rule-72': [['save-100m.html', '1억 모으기'], ['fire-target.html', '조기 은퇴 목표 금액'], ['stock-then.html', '그때 그 주식 샀다면']],
+    'save-100m': [['rule-72.html', '72의 법칙'], ['fire-target.html', '조기 은퇴 목표 금액'], ['coffee-savings.html', '커피값 모으면']],
+    'fire-target': [['save-100m.html', '1억 모으기'], ['lifetime-earnings.html', '평생 버는 돈']],
+    'quit-savings': [['coffee-savings.html', '커피값 모으면'], ['subscription-cost.html', '구독료 1년 합계'], ['save-100m.html', '1억 모으기']],
+    'subscription-cost': [['coffee-savings.html', '커피값 모으면'], ['discount-check.html', '할인 진짜 이득일까'], ['my-hourly-wage.html', '내 시급으로 환산']],
+    'car-cost': [['taxi-vs-car.html', '택시 vs 자가용'], ['car-tax.html', '자동차세'], ['my-hourly-wage.html', '내 시급으로 환산']],
+    'taxi-vs-car': [['car-cost.html', '차 한 대 유지비'], ['car-tax.html', '자동차세'], ['my-hourly-wage.html', '내 시급으로 환산']],
+    'discount-check': [['subscription-cost.html', '구독료 1년 합계'], ['direct-buy-tax.html', '해외 직구 세금'], ['my-hourly-wage.html', '내 시급으로 환산']],
+    'direct-buy-tax': [['fx-loss.html', '환전 얼마 손해'], ['discount-check.html', '할인 진짜 이득일까'], ['prize-tax.html', '경품·상금 세금']],
+    'fx-loss': [['direct-buy-tax.html', '해외 직구 세금'], ['trip-settle.html', '여행 경비 정산'], ['discount-check.html', '할인 진짜 이득일까']],
+    'dutch-pay': [['trip-settle.html', '여행 경비 정산'], ['rent-split.html', '월세·관리비 나누기'], ['meeting-cost.html', '회의 한 번 비용']],
+    'trip-settle': [['dutch-pay.html', '더치페이·모임 정산'], ['rent-split.html', '월세·관리비 나누기'], ['fx-loss.html', '환전 얼마 손해']],
+    'rent-split': [['dutch-pay.html', '더치페이·모임 정산'], ['trip-settle.html', '여행 경비 정산'], ['rent-credit.html', '월세 세액공제']],
+    'lotto-net': [['pension-vs-lotto.html', '연금복권 vs 로또'], ['lotto-lifetime.html', '로또 매주 사면'], ['inherit-gift.html', '상속·증여세']],
+    'lotto-lifetime': [['lotto-net.html', '로또 1등 실수령액'], ['pension-vs-lotto.html', '연금복권 vs 로또'], ['save-100m.html', '1억 모으기']],
+    'pension-vs-lotto': [['lotto-net.html', '로또 1등 실수령액'], ['lotto-lifetime.html', '로또 매주 사면'], ['fire-target.html', '조기 은퇴 목표 금액']],
+    'prize-tax': [['lotto-net.html', '로또 1등 실수령액'], ['direct-buy-tax.html', '해외 직구 세금']],
+    'my-hourly-wage': [['money-until-leave.html', '퇴근까지 번 돈'], ['meeting-cost.html', '회의 한 번 비용'], ['net-salary.html', '연봉 실수령액']],
+    'money-until-leave': [['my-hourly-wage.html', '내 시급으로 환산'], ['meeting-cost.html', '회의 한 번 비용'], ['net-salary.html', '연봉 실수령액']],
+    'meeting-cost': [['my-hourly-wage.html', '내 시급으로 환산'], ['money-until-leave.html', '퇴근까지 번 돈'], ['dutch-pay.html', '더치페이·모임 정산']],
+    // fun:end
     'audit-check': [['icfr-check.html', '내부회계관리제도 적용 대상'], ['audit-schedule.html', '외부감사 일정 계산기'], ['audit-prep.html', '첫 외부감사 준비 체크리스트'], ['consolidation.html', '연결재무제표 작성 대상']],
     'audit-schedule': [['audit-prep.html', '첫 외부감사 준비 체크리스트'], ['audit-fee.html', '감사보수는 어떻게 정해지나'], ['icfr-check.html', '내부회계관리제도 적용 대상']],
     'icfr-check': [['audit-check.html', '외부감사 대상 판정기'], ['audit-schedule.html', '외부감사 일정 계산기']],
@@ -364,7 +396,7 @@
     ifrs: 'lease depreciation allowance retirement deferred-tax revenue-check impairment rcps-cb stock-option fin-ratio capital-impairment working-capital break-even debt-capacity distributable-profit dev-cost fx-translation inventory-lcm gov-grant unused-leave accrual-prepaid effective-interest dupont operating-cashflow',
     fdd: 'valuation-needs stock-valuation dcf dilution external-valuation merger-price option-limit safe-conversion equity-bridge multiples pf-feasibility qualified-reorg runway dscr red-flags credit-metrics cap-table exit-waterfall',
     ppa: 'ppa',
-    etc: 'loan-repayment dsr-limit ltv-limit prepayment-fee subscription-score'
+    etc: 'loan-repayment dsr-limit ltv-limit prepayment-fee subscription-score money-then-now stock-then house-then price-then-now birth-year-prices salary-rank asset-rank age-average lifetime-earnings coffee-savings rule-72 save-100m fire-target quit-savings subscription-cost car-cost taxi-vs-car discount-check direct-buy-tax fx-loss dutch-pay trip-settle rent-split lotto-net lotto-lifetime pension-vs-lotto prize-tax my-hourly-wage money-until-leave meeting-cost'
   };
   function topicOf(p) { for (var k in TOPIC_OF) { if ((' ' + TOPIC_OF[k] + ' ').indexOf(' ' + p + ' ') >= 0) return k; } return 'tax'; }
   // 상담 버튼 집계(2026-11-26): 계산기 이름(영문 키)과 버튼 종류만 보낸다. 입력값·개인정보는 보내지 않음(개인정보처리방침 9항). 실제 사이트에서만

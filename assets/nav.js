@@ -52,11 +52,14 @@
     { group: '재무분석·자료', tone: 'purple', items: [
       ['fin-ratio.html', '재무비율 간이 진단'], ['capital-impairment.html', '자본잠식·채무초과 진단'], ['distributable-profit.html', '배당가능이익·자기주식 한도'], ['working-capital.html', '운전자본·현금전환주기'], ['break-even.html', '손익분기점(BEP)'], ['debt-capacity.html', 'EBITDA·순차입금 상환능력'], ['runway.html', '런웨이·번레이트'], ['dupont.html', '듀폰 분석 (ROE 분해)'], ['operating-cashflow.html', '영업활동 현금흐름 간이 계산'], ['dscr.html', 'DSCR 원리금 상환능력'], ['red-flags.html', '재무제표 이상 신호 점검'], ['credit-metrics.html', '신용평가 주요 지표'],['closing-checklist.html', '12월 결산 체크리스트'], ['glossary.html', '회계·세무 용어 사전'], ['videos.html', '영상으로 배우기'], ['qna.html', '외부감사·회계 Q&A'], ['cases.html', '수행 사례'], ['basis.html', '기준일·변경 이력'],
     ] },
+    { group: '쓸데있는 계산기 (회계 밖 생활 계산)', tone: 'amber', items: [
+      ['money-then-now.html', '그 시절 돈, 지금 얼마?'], ['stock-then.html', '그때 그 주식 샀다면?', 1], ['house-then.html', '그때 그 집 샀다면?', 1], ['price-then-now.html', '그때 짜장면값으로 지금 뭘 살까'], ['birth-year-prices.html', '내가 태어난 해 물가'], ['salary-rank.html', '내 연봉은 상위 몇 %?', 1], ['asset-rank.html', '내 자산은 상위 몇 %?', 1], ['age-average.html', '내 나이 평균 연봉·평균 자산'], ['lifetime-earnings.html', '평생 버는 돈'], ['coffee-savings.html', '커피값 모으면 얼마?'], ['rule-72.html', '72의 법칙'], ['save-100m.html', '1억 모으기'], ['fire-target.html', '조기 은퇴 목표 금액'], ['quit-savings.html', '담배·술값 끊으면 모이는 돈'], ['subscription-cost.html', '구독료 1년 합계'], ['car-cost.html', '차 한 대 유지비'], ['taxi-vs-car.html', '택시 vs 자가용'], ['discount-check.html', '할인 진짜 이득일까'], ['direct-buy-tax.html', '해외 직구 세금', 1], ['fx-loss.html', '환전 얼마 손해?'], ['dutch-pay.html', '더치페이·모임 정산'], ['trip-settle.html', '여행 경비 정산'], ['rent-split.html', '월세·관리비 나누기'], ['lotto-net.html', '로또 1등 실수령액'], ['lotto-lifetime.html', '로또 매주 사면 평생 얼마?'], ['pension-vs-lotto.html', '연금복권 vs 로또'], ['prize-tax.html', '경품·상금 세금'], ['my-hourly-wage.html', '내 시급으로 환산'], ['money-until-leave.html', '퇴근까지 번 돈'], ['meeting-cost.html', '회의 한 번 비용']
+    ] },
   ];
 
   var here = location.pathname.split('/').pop() || 'index.html';
 
-  // 계산기 페이지 머리를 첫 화면 분야 타일과 같은 색으로 (index.html의 details id는 g1~g10, TOOLS 순서와 같음)
+  // 계산기 페이지 머리를 첫 화면 분야 타일과 같은 색으로 (index.html의 details id는 g1~g11, TOOLS 순서와 같음)
   TOOLS.forEach(function (g, i) {
     if (!g.items.some(function (it) { return it[0] === here; })) return;
     document.body.setAttribute('data-tone', g.tone);

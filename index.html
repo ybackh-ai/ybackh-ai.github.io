@@ -34,6 +34,7 @@
 .cat-tile:hover{transform:translateY(-2px)}
 .cat-name{font-weight:700;font-size:15px;line-height:1.3}
 .cat-count{font-size:13px;opacity:.85}
+.cat-wide{grid-column:1/-1;flex-direction:row;align-items:center}.cat-wide .cat-count{margin-left:auto}.cat-name small{font-weight:400;font-size:13px;opacity:.85}.tools-sub{font-size:15px;margin:18px 16px 8px;color:var(--ink)}.tools-sub span{font-weight:400;font-size:13px;color:var(--muted)}
 .pop-tools{margin:28px 0 8px}
 .pop-tools h2{font-size:20px;margin:0 0 12px}
 .pop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -97,6 +98,7 @@ document.addEventListener('DOMContentLoaded',function(){var h=location.hash&&doc
         <a class="cat-tile" data-tone="teal" href="#g8"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m5-14H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H7"/></svg><span class="cat-name">세액공제·감면</span><span class="cat-count">14개</span></a>
         <a class="cat-tile" data-tone="blue" href="#g9"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1112 3zm3-1a7 7 0 017 7h-7z"/></svg><span class="cat-name">가치평가·M&A</span><span class="cat-count">18개</span></a>
         <a class="cat-tile" data-tone="purple" href="#g10"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg><span class="cat-name">재무분석</span><span class="cat-count">12개</span></a>
+        <a class="cat-tile cat-wide" data-tone="amber" href="#g11"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg><span class="cat-name">쓸데있는 계산기 <small>(회계 밖 생활 계산)</small></span><span class="cat-count">30개</span></a>
       </nav>
     </div>
 
@@ -1001,6 +1003,180 @@ document.addEventListener('DOMContentLoaded',function(){var h=location.hash&&doc
           <span class="tag">이용 가능</span>
           <h3><a href="credit-metrics.html">신용평가 주요 지표 진단</a></h3>
           <p>부채비율, 차입금의존도, 이자보상배율, 순차입금/EBITDA 등 대출 심사에 쓰이는 지표를 한 번에 계산합니다.</p>
+        </div>
+      </div>
+      </details>
+      <details class="tool-group-box" id="g11" data-tone="amber">
+        <summary class="tools-group">쓸데있는 계산기 (회계 밖 생활 계산) <span class="count">30개</span></summary>
+      <h3 class="tools-sub">그때 그 시절 <span>5개</span></h3>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="money-then-now.html">그 시절 돈, 지금 얼마?</a></h3>
+          <p>1965년부터의 소비자물가지수로 옛날 돈이 지금 물가로 얼마인지 계산합니다. 그해 최저임금도 함께 보여 줍니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-beta">베타</span>
+          <h3><a href="stock-then.html">그때 그 주식 샀다면?</a></h3>
+          <p>삼성전자·SK하이닉스·현대차 등 7개 종목을 그해 말에 샀다면 지금 얼마인지, 액면분할을 반영한 주가로 계산합니다(배당 제외).</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-beta">베타</span>
+          <h3><a href="house-then.html">그때 그 집 샀다면?</a></h3>
+          <p>한국부동산원 아파트 매매가격지수로 그때 집값이 지금 얼마쯤인지 추정합니다. 서울과 전국, 2003년부터.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="price-then-now.html">그때 짜장면값으로 지금 뭘 살까</a></h3>
+          <p>짜장면·냉면·김밥·삼겹살·휘발유의 품목별 물가지수로 그때 그 돈으로 몇 번 살 수 있었는지, 지금은 몇 번인지 비교합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="birth-year-prices.html">내가 태어난 해 물가</a></h3>
+          <p>태어난 해를 넣으면 그해부터 지금까지 전체 물가와 짜장면·버스비·영화표·쌀 등 23개 품목이 몇 배가 됐는지 한 표로 보여 줍니다.</p>
+        </div>
+      </div>
+      <h3 class="tools-sub">나는 상위 몇 % <span>4개</span></h3>
+      <div class="grid">
+        <div class="card">
+          <span class="tag tag-beta">베타</span>
+          <h3><a href="salary-rank.html">내 연봉은 상위 몇 %?</a></h3>
+          <p>국세청 근로소득 백분위 자료(2024년 귀속 2,108만 명)로 내 연봉이 근로자 가운데 상위 몇 %쯤인지 추정합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-beta">베타</span>
+          <h3><a href="asset-rank.html">내 자산은 상위 몇 %?</a></h3>
+          <p>2025년 가계금융복지조사의 순자산 경계값과 구간 분포로 우리 집 순자산이 전국 가구 가운데 상위 몇 %쯤인지 추정합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="age-average.html">내 나이 평균 연봉·평균 자산</a></h3>
+          <p>나이를 넣으면 같은 연령대 임금근로자의 월급 평균·중위와, 가구주 연령대별 평균 자산·부채·순자산·소득을 보여 줍니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="lifetime-earnings.html">평생 버는 돈</a></h3>
+          <p>지금 연봉과 인상률, 은퇴 나이로 은퇴까지 버는 돈의 합계와 지금 돈 가치를 계산합니다.</p>
+        </div>
+      </div>
+      <h3 class="tools-sub">티끌 모아 얼마 <span>5개</span></h3>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="coffee-savings.html">커피값 모으면 얼마?</a></h3>
+          <p>하루 커피 한 잔 값을 1년, 10년 모으면 얼마인지, 그 돈을 굴렸다면 얼마가 되는지 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="rule-72.html">72의 법칙</a></h3>
+          <p>연 수익률을 넣으면 원금이 2배, 3배, 10배가 되는 데 걸리는 햇수를 72의 법칙과 정확한 복리 계산으로 보여 줍니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="save-100m.html">1억 모으기</a></h3>
+          <p>지금 모은 돈과 매달 모으는 돈, 수익률로 1억원(또는 원하는 목표)까지 걸리는 기간과 원금·이자를 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="fire-target.html">조기 은퇴 목표 금액</a></h3>
+          <p>은퇴 후 한 달 생활비와 인출률(4% 규칙)로 필요한 은퇴 자금과, 지금 저축 속도로 걸리는 기간을 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="quit-savings.html">담배·술값 끊으면 모이는 돈</a></h3>
+          <p>하루 담배 한 갑, 일주일 술자리 비용을 1년·10년으로 더하고 그 돈을 모았다면 얼마인지 계산합니다.</p>
+        </div>
+      </div>
+      <h3 class="tools-sub">살까 말까 <span>6개</span></h3>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="subscription-cost.html">구독료 1년 합계</a></h3>
+          <p>매달 나가는 구독 서비스 요금을 모두 넣으면 한 달, 1년, 10년 합계와 큰 순서 목록을 보여 줍니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="car-cost.html">차 한 대 유지비</a></h3>
+          <p>차값이 줄어드는 돈, 기름값, 보험료, 자동차세, 정비비, 주차비를 더해 한 달·1년·1km당 유지비를 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="taxi-vs-car.html">택시 vs 자가용</a></h3>
+          <p>한 달 이동 횟수와 택시비, 차 고정비와 기름값으로 택시와 자가용 가운데 무엇이 덜 드는지, 손익분기 횟수를 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="discount-check.html">할인 진짜 이득일까</a></h3>
+          <p>1+1, 2+1, 몇 % 할인에 쿠폰과 배송비까지 넣어, 내가 필요한 개수 기준으로 실제 할인율을 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-beta">베타</span>
+          <h3><a href="direct-buy-tax.html">해외 직구 세금</a></h3>
+          <p>물품 가격과 배송비, 환율로 해외 직구 면세 여부(150달러, 미국 200달러)와 간이세율 기준 예상 세금을 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="fx-loss.html">환전 얼마 손해?</a></h3>
+          <p>매매기준율과 환전 수수료율, 환율 우대로 환전할 때 내는 수수료와 우대로 아끼는 돈, 다시 바꿀 때의 왕복 손해를 계산합니다.</p>
+        </div>
+      </div>
+      <h3 class="tools-sub">나눠 내기 <span>3개</span></h3>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="dutch-pay.html">더치페이·모임 정산</a></h3>
+          <p>모임 비용을 인원수로 나누고, 술값은 마신 사람끼리만 나눠 100원·1,000원 단위로 올림한 1인 금액을 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="trip-settle.html">여행 경비 정산</a></h3>
+          <p>각자 낸 돈을 넣으면 1인 몫을 계산하고, 누가 누구에게 얼마를 보내면 정산이 끝나는지 송금 목록으로 보여 줍니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="rent-split.html">월세·관리비 나누기</a></h3>
+          <p>함께 사는 집의 월세를 방 크기 비율이나 똑같이 나누고, 관리비·공과금은 사람 수로 나눠 각자 낼 돈을 계산합니다.</p>
+        </div>
+      </div>
+      <h3 class="tools-sub">혹시 당첨되면 <span>4개</span></h3>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="lotto-net.html">로또 1등 실수령액</a></h3>
+          <p>로또 당첨금에서 소득세(20%, 3억원 초과분 30%)와 지방소득세를 뺀 실제 받는 돈을 계산합니다. 200만원 이하는 비과세.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="lotto-lifetime.html">로또 매주 사면 평생 얼마?</a></h3>
+          <p>매주 로또를 몇 게임씩 몇 년 사면 쓰는 돈과 1등이 한 번이라도 될 확률, 같은 돈을 모았을 때의 금액을 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="pension-vs-lotto.html">연금복권 vs 로또</a></h3>
+          <p>연금복권 720+ 1등(월 700만원 × 20년, 세후 월 546만원)과 로또 당첨금의 세후 금액을 지금 가치로 비교합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="prize-tax.html">경품·상금 세금</a></h3>
+          <p>이벤트 경품과 공모전·대회 상금에 붙는 기타소득세(22%, 상금은 필요경비 80% 인정으로 4.4%)와 실제 받는 돈을 계산합니다.</p>
+        </div>
+      </div>
+      <h3 class="tools-sub">월급쟁이 계산 <span>3개</span></h3>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="my-hourly-wage.html">내 시급으로 환산</a></h3>
+          <p>연봉을 시급·분급으로 바꾸고, 사고 싶은 물건이 내가 몇 시간 일한 값인지 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="money-until-leave.html">퇴근까지 번 돈</a></h3>
+          <p>월급과 출퇴근 시각으로 오늘 지금까지 번 돈, 퇴근까지 남은 돈, 1분·1초에 버는 돈을 계산합니다.</p>
+        </div>
+        <div class="card">
+          <span class="tag">이용 가능</span>
+          <h3><a href="meeting-cost.html">회의 한 번 비용</a></h3>
+          <p>참석 인원과 평균 연봉, 회의 시간으로 회의 한 번과 1년 동안의 인건비를 계산합니다.</p>
         </div>
       </div>
       </details>
