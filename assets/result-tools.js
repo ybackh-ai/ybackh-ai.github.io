@@ -218,7 +218,7 @@
     'multiples': [['mswv7VT3UTE', 'DCF vs 유사기업 멀티플']],
     'related-price': [['XuTj4Ie9wtc', '특수관계인 주식 거래 시가']],
     'related-party': [['20sUdLg9cSA', '특수관계인 범위']],
-    'equity-bridge': [['HIEGwhE4KE0', '기업가치 150억이면 주식값도 150억?'], ['83hnFxzAtnY', '회사 가치 300억, 주주 몫은?']],
+    'equity-bridge': [['HIEGwhE4KE0', '기업가치 150억이면 주식값도 150억?'], ['3Y4oItDcfiE', '회사 가치 300억, 주주 몫은?']],
     'valuation-needs': [['tVtXaagsKEQ', '회사 주식 평가, 어떤 걸 받아야 할까?']],
     'fin-ratio': [['I07k-BbmdTM', '은행·투자자가 먼저 보는 재무비율'], ['gdv6mj0fu2A', '부채비율·유동비율 읽는 법 (공시 해설)'], ['iKANxydKr2s', '영업이익 늘었는데 순이익 감소, 한화오션 (공시 해설)']],
     'lease': [['4fPbUu3Y5jg', '리스 회계처리, 월세 200만원 사무실']],
