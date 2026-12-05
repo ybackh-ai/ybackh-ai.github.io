@@ -7,6 +7,7 @@
 (function (root) {
   'use strict';
   var TT = (typeof module !== 'undefined' && module.exports) ? require('./tax-tools-rules.js') : root.TaxTools;
+  var earnedDeduction = TT.earnedDeduction, earnedCredit = TT.earnedCredit; // 공용(tax-tools-rules.js)
   var VERSION = '2026-11-19';
   var MAN = 10000;
   // 국민연금 근로자·사용자 각자 요율: 2026 4.75%, 2027 5.0% (국민연금법 부칙 법률 제20903호 제4조, 2026-11-19 확인).
@@ -28,15 +29,6 @@
   }
   function base() { return { version: VERSION, status: null, errors: [], notes: [], basis: [] }; }
   function pd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null; var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCMonth() === +m[2] - 1 ? d : null; }
-  function earnedDeduction(g) {
-    var d = g <= 5e6 ? g * 0.7 : g <= 15e6 ? 3.5e6 + (g - 5e6) * 0.4 : g <= 45e6 ? 7.5e6 + (g - 15e6) * 0.15 : g <= 1e8 ? 12e6 + (g - 45e6) * 0.05 : 14.75e6 + (g - 1e8) * 0.02;
-    return Math.floor(Math.min(d, 2e7, g));
-  }
-  function earnedCredit(tax, g) {
-    var c = tax <= 1.3e6 ? Math.floor(tax * 0.55) : 715000 + Math.floor((tax - 1.3e6) * 0.3);
-    var lim = g <= 3.3e7 ? 740000 : g <= 7e7 ? Math.max(660000, 740000 - (g - 3.3e7) * 8 / 1000) : g <= 1.2e8 ? Math.max(500000, 660000 - (g - 7e7) / 2) : Math.max(200000, 500000 - (g - 1.2e8) / 2);
-    return Math.min(c, Math.floor(lim));
-  }
   // 부동소수 오차(예: 19599.9999…)로 1원 덜 나오는 것을 막고 원 미만을 버린다
   function fl(x) { return Math.floor(x + 1e-6); }
   // 국민연금 기준소득월액 하한·상한: 복지부고시 제2026-31호(2026년 7월분~2027년 6월분), 국민연금법 시행령 제5조제5항

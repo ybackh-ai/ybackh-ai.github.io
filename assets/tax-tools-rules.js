@@ -102,7 +102,21 @@
     return r;
   }
 
-  var api = { incomeTax: incomeTax, corpTax: corpTax, stockOptionTax: stockOptionTax, corpVsPersonal: corpVsPersonal, VERSION: VERSION };
+  // (2026-12-05) 근로소득공제(소득세법 제47조)·근로소득세액공제(제59조)는 여기 한 곳에만 둔다.
+  // 연말정산·실수령액·종합소득세 계산기가 같이 쓴다. 원 미만은 버리고 부동소수 오차(…9999)는 1e-6로 막는다.
+  function fl(x) { return Math.floor(x + 1e-6); }
+  function earnedDeduction(g) {
+    var d = g <= 5e6 ? g * 0.7 : g <= 15e6 ? 3.5e6 + (g - 5e6) * 0.4 : g <= 45e6 ? 7.5e6 + (g - 15e6) * 0.15 : g <= 1e8 ? 12e6 + (g - 45e6) * 0.05 : 14.75e6 + (g - 1e8) * 0.02;
+    return fl(Math.min(d, 2e7, g));
+  }
+  function earnedCreditLimit(g) {
+    return fl(g <= 3.3e7 ? 740000 : g <= 7e7 ? Math.max(660000, 740000 - (g - 3.3e7) * 8 / 1000) : g <= 1.2e8 ? Math.max(500000, 660000 - (g - 7e7) / 2) : Math.max(200000, 500000 - (g - 1.2e8) / 2));
+  }
+  function earnedCredit(tax, g) {
+    var c = tax <= 1.3e6 ? fl(tax * 0.55) : 715000 + fl((tax - 1.3e6) * 0.3);
+    return Math.min(c, earnedCreditLimit(g));
+  }
+  var api = { incomeTax: incomeTax, earnedDeduction: earnedDeduction, earnedCredit: earnedCredit, earnedCreditLimit: earnedCreditLimit, corpTax: corpTax, stockOptionTax: stockOptionTax, corpVsPersonal: corpVsPersonal, VERSION: VERSION };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TaxTools = api;
 })(this);

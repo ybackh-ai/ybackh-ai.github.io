@@ -7,6 +7,7 @@
 (function (root) {
   'use strict';
   var TT = (typeof module !== 'undefined' && module.exports) ? require('./tax-tools-rules.js') : root.TaxTools;
+  var earnedDeduction = TT.earnedDeduction, earnedCredit = TT.earnedCredit; // 공용(tax-tools-rules.js)
   var VERSION = '2026-11-19';
   var MAN = 10000;
   var EMP_INS = 0.0475 + 0.03595 + 0.004724 + 0.009; // 2026 근로자 부담 합계(국민연금·건강·장기요양·고용)
@@ -22,15 +23,6 @@
     };
   }
   function base() { return { version: VERSION, status: null, errors: [], notes: [], basis: [] }; }
-  function earnedDeduction(g) {
-    var d = g <= 5e6 ? g * 0.7 : g <= 15e6 ? 3.5e6 + (g - 5e6) * 0.4 : g <= 45e6 ? 7.5e6 + (g - 15e6) * 0.15 : g <= 1e8 ? 12e6 + (g - 45e6) * 0.05 : 14.75e6 + (g - 1e8) * 0.02;
-    return fl(Math.min(d, 2e7, g));
-  }
-  function earnedCredit(tax, g) {
-    var c = tax <= 1.3e6 ? fl(tax * 0.55) : 715000 + fl((tax - 1.3e6) * 0.3);
-    var lim = g <= 3.3e7 ? 740000 : g <= 7e7 ? Math.max(660000, 740000 - (g - 3.3e7) * 8 / 1000) : g <= 1.2e8 ? Math.max(500000, 660000 - (g - 7e7) / 2) : Math.max(200000, 500000 - (g - 1.2e8) / 2);
-    return Math.min(c, fl(lim));
-  }
 
   // 1. 연금저축·IRP
   function pensionCredit(input) {

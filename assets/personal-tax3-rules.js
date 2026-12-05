@@ -7,6 +7,7 @@
 (function (root) {
   'use strict';
   var TT = (typeof module !== 'undefined' && module.exports) ? require('./tax-tools-rules.js') : root.TaxTools;
+  var earnedDeduction = TT.earnedDeduction, earnedCreditLimit = TT.earnedCreditLimit; // 공용(tax-tools-rules.js)
   var VERSION = '2026-11-20';
   var MAN = 10000;
   function blank(v) { return v === undefined || v === null || v === ''; }
@@ -29,13 +30,6 @@
       acc += (t[0] - prev) * t[1]; prev = t[0];
     }
     return acc;
-  }
-  function earnedDeduction(g) {
-    var d = g <= 5e6 ? g * 0.7 : g <= 15e6 ? 3.5e6 + (g - 5e6) * 0.4 : g <= 45e6 ? 7.5e6 + (g - 15e6) * 0.15 : g <= 1e8 ? 12e6 + (g - 45e6) * 0.05 : 14.75e6 + (g - 1e8) * 0.02;
-    return fl(Math.min(d, 2e7, g));
-  }
-  function earnedCreditLimit(g) {
-    return fl(g <= 3.3e7 ? 740000 : g <= 7e7 ? Math.max(660000, 740000 - (g - 3.3e7) * 8 / 1000) : g <= 1.2e8 ? Math.max(500000, 660000 - (g - 7e7) / 2) : Math.max(200000, 500000 - (g - 1.2e8) / 2));
   }
 
   // 1. 주택 재산세 (지방세법 제110조·제111조·제111조의2·제112조·제151조, 시행령 제109조)
