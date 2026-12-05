@@ -132,7 +132,8 @@
     var full = 0, t = new Date(s.getTime());
     while (true) { var n = new Date(t.getTime()); n.setUTCFullYear(n.getUTCFullYear() + 1); if (n <= new Date(e.getTime() + 86400000)) { full++; t = n; } else break; }
     r.years = full + (t <= e ? 1 : 0);
-    if (r.servedDays < 365) { r.status = 'NOT_ELIGIBLE'; r.severance = 0; r.tax = 0; r.notes.push('계속근로기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다(같은 법 제4조). 회사 규정이 따로 있으면 그에 따릅니다.'); return r; }
+    // (2026-12-05) 365일로 세면 2월 29일이 낀 1년 미달 기간도 대상이 된다 → 만 1년을 채웠는지로 판단
+    if (full < 1) { r.status = 'NOT_ELIGIBLE'; r.severance = 0; r.tax = 0; r.notes.push('계속근로기간이 1년 미만이면 법정 퇴직금 지급 대상이 아닙니다(같은 법 제4조). 회사 규정이 따로 있으면 그에 따릅니다.'); return r; }
     r.severance = Math.floor(avg * 30 * r.servedDays / 365);
     var ded1 = Math.min(retireDeduction(r.years), r.severance);
     var conv = (r.severance - ded1) * 12 / r.years;
@@ -254,7 +255,7 @@
     return r;
   }
 
-  var api = { vatCalc: vatCalc, laborCost: laborCost, severancePay: severancePay, ownerPay: ownerPay, incorporation: incorporation, netSalary: netSalary, INS: INS, PENSION_RATE: PENSION_RATE, VAT_RATE_LABEL: VAT_RATE_LABEL, VERSION: VERSION };
+  var api = { PENSION_BASE: PENSION_BASE, vatCalc: vatCalc, laborCost: laborCost, severancePay: severancePay, ownerPay: ownerPay, incorporation: incorporation, netSalary: netSalary, INS: INS, PENSION_RATE: PENSION_RATE, VAT_RATE_LABEL: VAT_RATE_LABEL, VERSION: VERSION };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BizTaxRules = api;
 })(this);

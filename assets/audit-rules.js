@@ -41,8 +41,8 @@
   };
 
   function toMillion(eok) {
-    // 억원 -> 백만원 정수
-    return Math.round(Number(eok) * 100);
+    // 억원 -> 백만원 정수. 반올림하면 119.995억이 120억이 되어 기준 미달 회사가 대상으로 나온다(2026-12-05) → 버림
+    return Math.floor(Number(eok) * 100 + 1e-9);
   }
 
   function isBlank(v) {

@@ -4,6 +4,9 @@
   var E = window.ToolEngine, n = E.n, won = E.won, table = E.table, grid = E.grid, esc = E.esc;
   var SIZE3 = [['sme', '중소기업'], ['mid', '중견기업'], ['large', '그 밖의 기업(대기업 등)']];
   function yes(v) { return v === 'yes'; }
+  // (2026-12-05) 한국 날짜 기준 올해. 2027년이 되면 연도 선택의 첫 값(기본값)이 2027이 되게 한다.
+  var KST_YEAR = new Date(Date.now() + 9 * 3600000).getUTCFullYear();
+  function byYear(o) { return KST_YEAR >= 2027 ? o.slice().reverse() : o; }
 
   // ── 1. 특수관계인 주식 거래 시가 판정 ──
   E.register('related-price', {
@@ -1201,7 +1204,7 @@
       { type: 'two', items: [
         { type: 'number', id: 'salary', label: '대표 급여 (연)', unit: '만원', placeholder: '예: 10000' },
         { type: 'number', id: 'payoutPct', label: '남은 세후이익 중 배당 비율', unit: '%', placeholder: '예: 50' }] },
-      { type: 'select', id: 'payYear', label: '배당 받는 해', options: [['2026', '2026년 (배당가산율 10%)'], ['2027', '2027년 이후 (배당가산율 11%)']] }
+      { type: 'select', id: 'payYear', label: '배당 받는 해', options: byYear([['2026', '2026년 (배당가산율 10%)'], ['2027', '2027년 이후 (배당가산율 11%)']]) }
     ],
     run: function (v) {
       var r = BT().ownerPay(v);
@@ -1425,7 +1428,7 @@
 
   E.register('min-wage', {
     fields: [
-      { type: 'radio', id: 'year', label: '적용 연도', options: [['2026', '2026년 (시급 10,320원)'], ['2027', '2027년 (시급 10,700원)']] },
+      { type: 'radio', id: 'year', label: '적용 연도', options: byYear([['2026', '2026년 (시급 10,320원)'], ['2027', '2027년 (시급 10,700원)']]) },
       { type: 'two', items: [
         { type: 'number', id: 'weeklyHours', label: '1주 소정근로시간', unit: '시간', placeholder: '예: 40', hint: '연장근로 제외, 주 15시간 미만이면 주휴 없음' },
         { type: 'number', id: 'hourly', label: '시급 (비우면 최저임금)', unit: '원', placeholder: '예: 10320' }] },
@@ -1452,7 +1455,7 @@
       { type: 'check', id: 'disabled', label: '장애인입니다 (50세 이상과 같은 일수)' }
     ],
     run: function (v) {
-      var r = LR().unemploymentBenefit(v);
+      var r = LR().unemploymentBenefit(Object.assign({ year: KST_YEAR }, v));
       if (r.status === 'INVALID') return { r: r };
       var body = table([['평균임금 (일)', won(r.avgDaily)], ['기초일액', won(r.baseDaily) + (r.capped ? ' (상한)' : r.floored ? ' (최저기초일액)' : '')], ['구직급여일액', won(r.daily) + (r.atMinimum ? ' (하한)' : ''), true], ['소정급여일수', r.days + '일'], ['총액 (최대)', won(r.total), true]]);
       return { r: r, cls: 'target', title: '하루 ' + won(r.daily) + ', 최대 ' + r.days + '일', sub: '총 ' + won(r.total) + ' (비과세)', body: body, topic: 'tax', label: '노무 상담 신청' };
@@ -1511,7 +1514,7 @@
         { type: 'number', id: 'dividendGU', label: '국내 법인 배당 (Gross-up 대상)', unit: '만원', placeholder: '예: 3000', hint: '국내 상장·비상장 법인에서 받은 일반 배당' }] },
       { type: 'number', id: 'dividendOther', label: '그 밖의 배당 (해외주식·ETF 분배금 등)', unit: '만원' },
       { type: 'number', id: 'otherBase', label: '다른 종합소득 과세표준 (근로·사업 등)', unit: '만원', placeholder: '예: 5000', hint: '소득공제 후 금액. 연말정산 영수증의 과세표준' },
-      { type: 'select', id: 'payYear', label: '배당 지급 연도', options: [['2026', '2026년 (가산율 10%)'], ['2027', '2027년 이후 (가산율 11%)']] }
+      { type: 'select', id: 'payYear', label: '배당 지급 연도', options: byYear([['2026', '2026년 (가산율 10%)'], ['2027', '2027년 이후 (가산율 11%)']]) }
     ],
     run: function (v) {
       var r = P2().financialIncome(v);
@@ -1913,7 +1916,7 @@
 
   E.register('hourly-wage', {
     fields: [
-      { type: 'radio', id: 'year', label: '최저임금 비교 연도', options: [['2026', '2026년 (시급 10,320원)'], ['2027', '2027년 (시급 10,700원)']] },
+      { type: 'radio', id: 'year', label: '최저임금 비교 연도', options: byYear([['2026', '2026년 (시급 10,320원)'], ['2027', '2027년 (시급 10,700원)']]) },
       { type: 'two', items: [
         { type: 'number', id: 'monthlyWage', label: '월 기본급', unit: '만원', placeholder: '예: 250' },
         { type: 'number', id: 'allowance', label: '매달 고정으로 주는 수당 (통상임금, 선택)', unit: '만원', placeholder: '예: 20', hint: '직책·자격 수당 등 정기·일률 지급분' }] },
@@ -1955,7 +1958,7 @@
       { type: 'number', id: 'monthlyWage', label: '휴가 시작일 기준 월 통상임금', unit: '만원', placeholder: '예: 300' }
     ],
     run: function (v) {
-      var r = L2().maternityLeave(v);
+      var r = L2().maternityLeave(Object.assign({ year: KST_YEAR }, v));
       if (r.status === 'INVALID') return { r: r };
       var body = table([['휴가 일수', r.leaveDays + '일 (유급 ' + r.paidDays + '일)'], ['고용보험 지급 일수', r.insuranceDays + '일'], ['고용보험 출산전후휴가 급여', won(r.insurance), true], ['회사가 줄 금액', won(r.employer), true], ['근로자가 받는 합계', won(r.total)]]);
       return { r: r, cls: 'target', title: '고용보험 ' + won(r.insurance) + ' + 회사 ' + won(r.employer), sub: (r.priority ? '우선지원 대상기업' : '대규모기업') + ' · ' + r.leaveDays + '일 · 2026년 상한액 기준', body: body, topic: 'tax', label: '노무·급여 상담 신청' };

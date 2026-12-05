@@ -141,7 +141,8 @@
     r.paidDays = t.paid;
     r.priority = input.priority === undefined ? true : yes(input.priority);
     var wage = Math.round(monthly * MAN);
-    var floorMonthly = LR.MIN_WAGE[2026] * 209;
+    // (2026-12-05) 휴가 연도의 최저임금(input.year, 없으면 2026)
+    var floorMonthly = LR.MIN_WAGE[LR.MIN_WAGE[Number(input.year)] ? Number(input.year) : 2026] * 209;
     r.floored = wage < floorMonthly;
     var dailyWage = Math.max(wage, floorMonthly) / 30;
     var capDaily = t.cap / t.days;

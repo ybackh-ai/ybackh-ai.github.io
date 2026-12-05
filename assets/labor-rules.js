@@ -123,7 +123,8 @@
     if (r.errors.length) { r.status = 'INVALID'; return r; }
     var avg = fl(wage3 * MAN / days3);
     r.avgDaily = avg;
-    r.minBase = Math.round(hours * MIN_WAGE[2026]);
+    // (2026-12-05) 이직 연도의 최저임금(input.year, 없으면 2026). 화면은 날짜에 따라 연도를 넘긴다.
+    r.minBase = Math.round(hours * MIN_WAGE[MIN_WAGE[Number(input.year)] ? Number(input.year) : 2026]);
     var b = avg;
     if (b > UB_CAP_BASE) { b = UB_CAP_BASE; r.capped = true; }
     if (b < r.minBase) { b = r.minBase; r.floored = true; }

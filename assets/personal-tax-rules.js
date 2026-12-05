@@ -10,7 +10,11 @@
   var earnedDeduction = TT.earnedDeduction, earnedCredit = TT.earnedCredit; // 공용(tax-tools-rules.js)
   var VERSION = '2026-11-19';
   var MAN = 10000;
-  var EMP_INS = 0.0475 + 0.03595 + 0.004724 + 0.009; // 2026 근로자 부담 합계(국민연금·건강·장기요양·고용)
+  // (2026-12-05) 보험료 추정은 biz-tax-rules.js 요율·국민연금 상한(월 659만)을 그대로 쓴다(규칙 3). 고소득자 보험료가 커지는 것을 막음.
+  function empInsYear(g) {
+    var BT = (typeof module !== 'undefined' && module.exports) ? require('./biz-tax-rules.js') : root.BizTaxRules;
+    return fl(Math.min(g, BT.PENSION_BASE.max * 12) * BT.PENSION_RATE[2026] + g * (BT.INS.health / 2 + BT.INS.ltc / 2 + BT.INS.unemp));
+  }
   function blank(v) { return v === undefined || v === null || v === ''; }
   function fl(x) { return Math.floor(x + 1e-6); }
   function reader(errors) {
@@ -100,7 +104,7 @@
     var pen = num(input.pension, '연금저축·IRP 납입액', { optional: true });
     if (r.errors.length) { r.status = 'INVALID'; return r; }
     var earned = g - earnedDeduction(g);
-    var ins = insIn === null ? fl(g * EMP_INS) : insIn;
+    var ins = insIn === null ? empInsYear(g) : insIn;
     r.insurance = ins;
     r.cardDeduction = cardDeduction(g, C, D, M, U, cardKids);
     r.taxBase = Math.max(0, earned - 1500000 * dep - ins - r.cardDeduction);
