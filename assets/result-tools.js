@@ -222,7 +222,7 @@
     'valuation-needs': [['tVtXaagsKEQ', '회사 주식 평가, 어떤 걸 받아야 할까?']],
     'fin-ratio': [['I07k-BbmdTM', '은행·투자자가 먼저 보는 재무비율'], ['gdv6mj0fu2A', '부채비율·유동비율 읽는 법 (공시 해설)'], ['iKANxydKr2s', '영업이익 늘었는데 순이익 감소, 한화오션 (공시 해설)']],
     'lease': [['4fPbUu3Y5jg', '리스 회계처리, 월세 200만원 사무실']],
-    'allowance': [['dunN_J1njZI', '대손충당금 계산']],
+    'allowance': [['KDKxXwrS84I', '대손충당금 계산']],
     'retirement': [['ybWhwGgwACY', '퇴직급여충당부채 계산']],
     'deferred-tax': [['tEMXkCsHJtw', '이연법인세 계산']],
     'revenue-check': [['B4X-sjYsFAY', '수익인식 기준 K-IFRS 1115']],
