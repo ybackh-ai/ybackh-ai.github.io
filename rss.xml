@@ -6,13 +6,27 @@
 <description>공인회계사가 만든 무료 회계·세무 계산기, 기준서 해설, 칼럼</description>
 <language>ko</language>
 <atom:link href="https://cpatool.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>개인정보처리방침</title>
+<link>https://cpatool.co.kr/privacy.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/privacy.html</guid>
+<description>회계사가 만든 회계·세무 계산기 사이트의 개인정보처리방침. 상담 신청 정보의 처리 목적, 항목, 보유 기간을 안내합니다.</description>
+<pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>블로그 글 모음과 질문 게시판, 회계사에게 물어보세요</title>
+<link>https://cpatool.co.kr/blog.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/blog.html</guid>
+<description>공인회계사가 쓰는 네이버 블로그 글을 주제별로 모았습니다. 연말정산, 법인세, 외부감사, 공시 읽기, 스타트업 투자 글을 보고 댓글을 남기거나, 이 페이지의 질문 게시판에 회계·세금 질문을 남길 수 있습니다.</description>
+<pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+</item>
 <item>
 <title>유튜브 영상 전체 목록, 회계사 채널 4개 재생목록별 모음</title>
 <link>https://cpatool.co.kr/youtube.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/youtube.html</guid>
 <description>공인회계사가 운영하는 유튜브 채널 4개(CPA TOOL, 공시 읽는 회계사, 창업자 재무 과외, 회계사가 본 뉴스)의 영상을 재생목록별로 모았습니다. 세금 계산, 연말정산, 공시 읽기, 투자계약서, 기업 흥망사 영상을 한 곳에서 찾을 수 있습니다.</description>
-<pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
+<pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
 <title>여행 경비 정산 계산기 (누가 누구에게 얼마 보내면 끝)</title>
@@ -237,13 +251,6 @@
 <guid isPermaLink="true">https://cpatool.co.kr/age-average.html</guid>
 <description>나이를 넣으면 같은 연령대 임금근로자의 월급 평균·중위와, 가구주 연령대별 평균 자산·부채·순자산·소득을 보여 줍니다.</description>
 <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>개인정보처리방침</title>
-<link>https://cpatool.co.kr/privacy.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/privacy.html</guid>
-<description>회계사가 만든 회계·세무 계산기 사이트의 개인정보처리방침. 상담 신청 정보의 처리 목적, 항목, 보유 기간을 안내합니다.</description>
-<pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
 <title>재고자산 저가법, 원가 5천만원 재고의 평가손실은 얼마? (순실현가능가치 계산)</title>
@@ -698,13 +705,6 @@
 <link>https://cpatool.co.kr/kifrs-cash-flow.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/kifrs-cash-flow.html</guid>
 <description>현금성자산의 범위(K-IFRS 제1007호 문단 7, 일반기업회계기준 2.35), 영업·투자·재무활동 구분(문단 10, 2.59·2.69·2.71), 직접법과 간접법(문단 18·20, 2.63), 이자·배당 분류(문단 31·33·34), 간접법 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>사업결합·PPA 기준서 해설, 영업권은 어떻게 계산하나요? (K-IFRS 1103, 일반기업회계기준 12장)</title>
-<link>https://cpatool.co.kr/kifrs-business-combination.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-business-combination.html</guid>
-<description>PPA가 필요한 경우와 자산 취득과의 구분(K-IFRS 제1103호 문단 3·18, B7), 영업권 계산(문단 32, 일반기업회계기준 12.32)과 80% 인수 예시, 새로 찾는 무형자산, 염가매수(문단 34·36), 측정기간(문단 45), 영업권 상각 차이(제1036호 문단 10, 11.26)를 정리했습니다.</description>
 <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
 </item>
 </channel>
