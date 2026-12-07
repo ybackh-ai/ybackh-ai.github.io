@@ -67,10 +67,13 @@
     if (head) head.insertAdjacentHTML('afterbegin', '<a class="page-group" href="index.html#g' + (i + 1) + '">' + g.group.replace(/ \(.*\)$/, '') + '</a>');
   });
 
-  // 상단 메뉴 5번째 「영상」(2026-12-03 운영자): 232개 페이지 HTML 대신 여기서 한 번에 넣음
+  // 상단 메뉴 「영상·블로그」(2026-12-03 「영상」, 12-07 블로그 글 모음 합침)와 「질문하기」(2026-12-07 질문 게시판 ask.html), 운영자 요청.
+  // 260여 개 페이지 HTML 대신 여기서 한 번에 넣음. 375px 한 줄은 style.css max-width: 420px 규칙.
   var std = document.querySelector('.nav a[href="standards.html"]');
   if (std && !document.querySelector('.nav a[href="youtube.html"]')) {
-    std.insertAdjacentHTML('afterend', '<a href="youtube.html"' + (here === 'youtube.html' ? ' aria-current="page"' : '') + '>영상</a>');
+    var cur = function (on) { return on ? ' aria-current="page"' : ''; };
+    std.insertAdjacentHTML('afterend', '<a href="youtube.html"' + cur(here === 'youtube.html' || here === 'blog.html') + '>영상·블로그</a>' +
+      '<a href="ask.html"' + cur(here === 'ask.html') + '>질문하기</a>');
   }
 
   var link = document.querySelector('.nav a[href="index.html#tools"]');
