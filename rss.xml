@@ -6,7 +6,21 @@
 <description>공인회계사가 만든 무료 회계·세무 계산기, 기준서 해설, 칼럼</description>
 <language>ko</language>
 <atom:link href="https://cpatool.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>손실충당금 계산 방법, 매출채권 8억 5천만원이면 충당금은 얼마? (연령분석)</title>
+<link>https://cpatool.co.kr/column-loss-allowance.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-loss-allowance.html</guid>
+<description>매출채권 손실충당금(대손충당금)을 연체 기간별 설정률표로 계산하는 방법(K-IFRS 1109호 문단 5.5.15·B5.5.35), 매출채권 8억 5,000만원에 충당금 6,000만원이 필요한 예시, 세법 한도와의 차이를 정리했습니다.</description>
+<pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>개발비 자산화 요건 6가지, 개발비 1억원 중 얼마를 자산으로 잡을 수 있을까?</title>
+<link>https://cpatool.co.kr/column-dev-cost-capitalization.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-dev-cost-capitalization.html</guid>
+<description>개발비를 무형자산으로 인식하려면 갖춰야 하는 여섯 가지 요건(K-IFRS 1038호 문단 57, 일반기업회계기준 11.20), 연구단계와 개발단계 구분, 개발 지출 1억원 중 7,000만원만 자산이 되는 예시를 정리했습니다.</description>
+<pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+</item>
 <item>
 <title>유튜브 영상 전체 목록, 회계사 채널 4개 재생목록별 모음</title>
 <link>https://cpatool.co.kr/youtube.html</link>
@@ -691,20 +705,6 @@
 <link>https://cpatool.co.kr/kifrs-crypto.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/kifrs-crypto.html</guid>
 <description>가상자산 회계처리 감독지침(2023-12-20 증권선물위원회 의결, 2024-01-01 이후 시작 사업연도부터 적용)의 보유기업 분류, 발행기업 수익인식과 유보 토큰, 거래소 고객위탁 자산, K-IFRS 제1001호 한138.6 주석 공시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>연결재무제표 기준서 해설, 지배력은 어떻게 판단하나요? (K-IFRS 1110, 일반기업회계기준 4장)</title>
-<link>https://cpatool.co.kr/kifrs-consolidation.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-consolidation.html</guid>
-<description>지분 몇 %부터 연결하는지와 지분이 낮아도 지배하는 경우(K-IFRS 제1110호 문단 7, 일반기업회계기준 4.5), 비상장 회사의 연결 의무와 면제(외감법 제2조제3호·시행령 제3조, 제1110호 문단 4, 4.3), 해외·휴면 자회사(4.2, B87·B92), 내부거래 제거(B86)를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>동일지배 합병·분할 기준서 해설, 그룹 내 합병도 PPA를 하나요? (일반기업회계기준 32장, K-IFRS 1103)</title>
-<link>https://cpatool.co.kr/kifrs-common-control.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-common-control.html</guid>
-<description>동일지배거래의 정의와 예(일반기업회계기준 32.2~32.6), 지배·종속기업 간·종속기업 간 합병과 주식·사업 인수도의 연결장부금액 처리(32.9~32.13), 분할(32.15), K-IFRS 제1103호의 적용 제외(문단 2(3), B1)를 정리했습니다.</description>
 <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
 </item>
 </channel>
