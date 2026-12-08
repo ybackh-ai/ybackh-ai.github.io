@@ -226,7 +226,7 @@
     'retirement': [['ybWhwGgwACY', '퇴직급여충당부채 계산']],
     'deferred-tax': [['FQRIR6Pqxlk', '이연법인세 계산']],
     'revenue-check': [['B4X-sjYsFAY', '수익인식 기준 K-IFRS 1115']],
-    'succession': [['WedUyduR8h4', '가업상속공제 요건'], ['LFN9xZb9eo0', '가업상속공제 1,000억, 30년 요건 (뉴스 해설)']],
+    'succession': [['iWNTuZ_BdpQ', '가업상속공제 요건'], ['LFN9xZb9eo0', '가업상속공제 1,000억, 30년 요건 (뉴스 해설)']],
     'ppa': [['HEyKA9nDUYA', 'PPA 영업권 계산'], ['vYAw9UAwBLI', '왓츠앱 190억 달러, 영업권 89% (엑싯 정산서)']],
     'impairment': [['ulx9YICSw3U', '영업권 손상검사']],
     'external-valuation': [['kDsrVZPZNHo', '자본시장법 외부평가 대상']],
