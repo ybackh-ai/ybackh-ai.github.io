@@ -193,7 +193,7 @@
     'employment-credit': [['Du8IGmdyoYI', '통합고용세액공제 2026']],
     'investment-credit': [['_MXdvDXtwpQ', '통합투자세액공제 2026']],
     'rnd-credit': [['JKXs7dHBhaY', '연구인력개발비 세액공제']],
-    'startup-relief': [['T2N-5eh3uU0', '창업중소기업 세액감면']],
+    'startup-relief': [['7m2eLcuJ3Vo', '창업중소기업 세액감면']],
     'dilution': [['5XLVknOEsSg', '투자 받으면 내 지분은?'], ['XvBhzCvmV_s', '프리머니·포스트머니 (창업자 재무 과외)'], ['dGWVm8DO3-s', '지분 30%가 0.03%로? 페이스북 공동창업자 (지분 잔혹사)']],
     'stock-valuation': [['189-W1L_H20', '비상장주식 평가 2026'], ['84IeUI_yAlo', '비상장주식 자녀 증여 세금']],
     'corp-tax': [['QYPvvggJLKE', '법인세 계산 2026']],
