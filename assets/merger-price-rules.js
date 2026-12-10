@@ -1,12 +1,16 @@
 /*
  * 상장사 합병가액(기준시가) 계산 로직 (순수 함수, 브라우저·Node 공용)
- * 근거: docs/19_합병가액_로직.md — 자본시장법 시행령 제176조의5제1항 (2026-11-04 조회)
- * ⚠ 2026-12-09 시행 개정 법률에 맞춰 시행령 산식이 바뀔 수 있다.
+ * 근거: docs/19_합병가액_로직.md — 종전 자본시장법 시행령 제176조의5제1항 (2026-11-04 조회)
+ * 2026-12-10 반영(안 A): 시행령 MST 292487(2026-12-09 시행)에서 제176조의5제1항~제3항 삭제,
+ *   법률 MST 289411 부칙 제2조로 2026-12-09 이후 이사회 결의분부터 개정 제165조의4제1항(공정한 가액) 적용.
+ *   → boardDate가 2026-12-08 이전이면 종전 법정 범위(legalRange true), 그 외(미입력 포함)는 주식가격 참고치(legalRange false).
  */
 (function (root) {
   'use strict';
 
-  var VERSION = '2026-11-04';
+  var VERSION = '2026-12-10';
+  var NEW_FROM = '2026-12-09'; // 법률 MST 289411 부칙 제2조
+  var FAIR_NOTE = '2026년 12월 9일 이후 이사회 결의분은 개정 자본시장법 제165조의4제1항에 따라 합병가액을 주식가격·자산가치·수익가치 등을 종합적으로 고려한 공정한 가액으로 정하고, 외부평가를 받는 것이 원칙입니다(시행령 제176조의5제8항). 종전 시행령의 기준시가 산식과 할인·할증 범위(시행령 제176조의5제1항)는 삭제되었으므로, 아래 기준시가는 공정한 가액을 판단할 때 보는 주식가격 참고치입니다.';
   var DAY = 86400000;
   var RANGE = 10, RANGE_SPAC = 30; // % (시행령 제176조의5제1항제1호)
   var EX_MIN_DAYS = 7;             // 배당락·권리락 후 7일 이상 (같은 호 가목 단서)
@@ -65,13 +69,18 @@
    *  mode: 'direct' | 'daily'
    *  (direct) avg1m, avg1w, last: 원
    *  (daily)  boardDate, contractDate: 'YYYY-MM-DD'(하나 이상), rows: [{date, close, volume}], exDate: 배당락·권리락일(선택)
-   *  spac: boolean     기업인수목적회사 합병(±30%)
+   *  boardDate: 'YYYY-MM-DD' 이사회 결의일(daily 모드에서는 기산일 계산에도 사용). 2026-12-08 이전이면 종전 규정
+   *  spac: boolean     기업인수목적회사 합병(종전 규정 ±30%)
    *  assetValue: 원    (상장·비상장 합병) 상장법인 1주당 자산가치(선택)
    */
   function calculate(input) {
     input = input || {};
     var errors = [];
-    var r = { version: VERSION, status: null, errors: errors, mode: input.mode, notes: [], baseDate: null, period1m: null, period1w: null, lastDate: null };
+    var r = { version: VERSION, status: null, errors: errors, mode: input.mode, notes: [], baseDate: null, period1m: null, period1w: null, lastDate: null, ruleSet: null, legalRange: null };
+    var bdOk = parse(input.boardDate);
+    if (!blank(input.boardDate) && !bdOk) errors.push('이사회 결의일 형식이 올바르지 않습니다.');
+    var isNew = !(bdOk && input.boardDate < NEW_FROM);
+    r.ruleSet = isNew ? 'new' : 'old';
 
     if (input.mode === 'direct') {
       r.avg1m = pos(input.avg1m); r.avg1w = pos(input.avg1w); r.last = pos(input.last);
@@ -92,7 +101,7 @@
           var exDays = Math.round((base - ex) / DAY) + 1;
           if (exDays >= EX_MIN_DAYS) {
             from1m = ex;
-            r.notes.push('1개월 기간 중 배당락·권리락(' + iso(ex) + ')이 있고 기산일까지 ' + exDays + '일이어서, 1개월 평균종가를 락일 이후 기간으로 계산했습니다(시행령 제176조의5제1항제1호가목 단서).');
+            r.notes.push('1개월 기간 중 배당락·권리락(' + iso(ex) + ')이 있고 기산일까지 ' + exDays + '일이어서, 1개월 평균종가를 락일 이후 기간으로 계산했습니다(' + (isNew ? '종전 ' : '') + '시행령 제176조의5제1항제1호가목 단서' + (isNew ? ' 방식을 참고로 적용' : '') + ').');
           } else {
             r.notes.push('배당락·권리락일부터 기산일까지 ' + exDays + '일로 7일 미만이어서 1개월 평균종가 기간을 조정하지 않았습니다.');
           }
@@ -115,17 +124,27 @@
     if (errors.length) { r.status = 'INVALID'; return r; }
 
     r.base = (r.avg1m + r.avg1w + r.last) / 3;
-    r.rangePct = input.spac ? RANGE_SPAC : RANGE;
-    r.low = r.base * (100 - r.rangePct) / 100;
-    r.high = r.base * (100 + r.rangePct) / 100;
     r.belowAsset = asset !== null && r.base < asset;
     r.assetValue = asset;
-    if (r.belowAsset) r.notes.push('주권비상장법인과 합병하는 경우, 상장법인의 기준시가가 자산가치(' + asset.toLocaleString('ko-KR') + '원)에 미달하면 자산가치로 할 수 있습니다(시행령 제176조의5제1항제2호가목 단서). 자산가치 산정 방법은 금융위원회 고시에 따릅니다.');
+    if (isNew) {
+      r.legalRange = false;
+      r.rangePct = null; r.low = null; r.high = null;
+      r.notes.push(FAIR_NOTE);
+      if (blank(input.boardDate)) r.notes.push('이사회 결의일을 입력하지 않아 2026년 12월 9일 이후 결의분(개정 규정)으로 보았습니다. 2026년 12월 8일 이전 결의분이면 결의일을 입력하세요.');
+      if (r.belowAsset) r.notes.push('주식가격 참고치가 입력한 1주당 자산가치(' + asset.toLocaleString('ko-KR') + '원)보다 낮습니다. 개정 규정에서는 자산가치도 공정한 가액을 판단할 때 함께 고려하는 요소입니다.');
+    } else {
+      r.legalRange = true;
+      r.rangePct = input.spac ? RANGE_SPAC : RANGE;
+      r.low = r.base * (100 - r.rangePct) / 100;
+      r.high = r.base * (100 + r.rangePct) / 100;
+      r.notes.push('2026년 12월 8일 이전 이사회 결의분이어서 종전 시행령 제176조의5제1항의 기준시가와 할인·할증 범위를 적용했습니다(개정 법률 부칙 제2조).');
+      if (r.belowAsset) r.notes.push('주권비상장법인과 합병하는 경우, 상장법인의 기준시가가 자산가치(' + asset.toLocaleString('ko-KR') + '원)에 미달하면 자산가치로 할 수 있습니다(종전 시행령 제176조의5제1항제2호가목 단서). 자산가치 산정 방법은 금융위원회 고시에 따릅니다.');
+    }
     r.status = 'OK';
     return r;
   }
 
-  var api = { calculate: calculate, parseRows: parseRows, VERSION: VERSION };
+  var api = { calculate: calculate, parseRows: parseRows, VERSION: VERSION, NEW_FROM: NEW_FROM };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MergerPriceRules = api;
 })(this);
