@@ -6,7 +6,35 @@
 <description>공인회계사가 만든 무료 회계·세무 계산기, 기준서 해설, 칼럼</description>
 <language>ko</language>
 <atom:link href="https://cpatool.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>부가세 확정신고 1월 25일까지, 매출 1억·매입 6천이면 부가세는 얼마?</title>
+<link>https://cpatool.co.kr/column-vat-final-return.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-vat-final-return.html</guid>
+<description>2026년 2기 부가가치세 확정신고 기한(2027년 1월 25일, 「부가가치세법」 제49조), 매출세액에서 매입세액을 빼는 계산 방법, 매출 1억원·매입 6,000만원이면 400만원을 내는 예시와 신용카드 발행세액공제를 정리했습니다.</description>
+<pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>감가상각 세법 한도 계산, 비품 1,000만원이면 첫해 비용은 얼마까지?</title>
+<link>https://cpatool.co.kr/column-depreciation-tax-limit.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-depreciation-tax-limit.html</guid>
+<description>법인세법상 감가상각 상각범위액을 정률법과 정액법으로 계산하는 방법(「법인세법 시행령」 제26조, 시행규칙 별표4·5), 비품 1,000만원을 7월에 샀을 때 첫해 한도 225만 5,000원이 나오는 예시, 상각부인과 시인부족을 정리했습니다.</description>
+<pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>블로그 글 모음, 공인회계사의 회계·세금 노트</title>
+<link>https://cpatool.co.kr/blog.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/blog.html</guid>
+<description>공인회계사가 쓰는 네이버 블로그 글을 주제별로 모았습니다. 연말정산, 법인세, 외부감사, 공시 읽기, 스타트업 투자 글을 보고 댓글을 남길 수 있습니다.</description>
+<pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>유튜브 영상 전체 목록, 회계사 채널 4개 재생목록별 모음</title>
+<link>https://cpatool.co.kr/youtube.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/youtube.html</guid>
+<description>공인회계사가 운영하는 유튜브 채널 4개(CPA TOOL, 공시 읽는 회계사, 창업자 재무 과외, 회계사가 본 뉴스)의 영상을 재생목록별로 모았습니다. 세금 계산, 연말정산, 공시 읽기, 투자계약서, 기업 흥망사 영상을 한 곳에서 찾을 수 있습니다.</description>
+<pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+</item>
 <item>
 <title>손실충당금 계산 방법, 매출채권 8억 5천만원이면 충당금은 얼마? (연령분석)</title>
 <link>https://cpatool.co.kr/column-loss-allowance.html</link>
@@ -22,24 +50,10 @@
 <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
-<title>유튜브 영상 전체 목록, 회계사 채널 4개 재생목록별 모음</title>
-<link>https://cpatool.co.kr/youtube.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/youtube.html</guid>
-<description>공인회계사가 운영하는 유튜브 채널 4개(CPA TOOL, 공시 읽는 회계사, 창업자 재무 과외, 회계사가 본 뉴스)의 영상을 재생목록별로 모았습니다. 세금 계산, 연말정산, 공시 읽기, 투자계약서, 기업 흥망사 영상을 한 곳에서 찾을 수 있습니다.</description>
-<pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
 <title>개인정보처리방침</title>
 <link>https://cpatool.co.kr/privacy.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/privacy.html</guid>
 <description>회계사가 만든 회계·세무 계산기 사이트의 개인정보처리방침. 상담 신청 정보의 처리 목적, 항목, 보유 기간을 안내합니다.</description>
-<pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>블로그 글 모음, 공인회계사의 회계·세금 노트</title>
-<link>https://cpatool.co.kr/blog.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/blog.html</guid>
-<description>공인회계사가 쓰는 네이버 블로그 글을 주제별로 모았습니다. 연말정산, 법인세, 외부감사, 공시 읽기, 스타트업 투자 글을 보고 댓글을 남길 수 있습니다.</description>
 <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
@@ -691,20 +705,6 @@
 <link>https://cpatool.co.kr/kifrs-derivatives-hedge.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/kifrs-derivatives-hedge.html</guid>
 <description>파생상품의 공정가치 평가(K-IFRS 제1109호 문단 4.1.4, 일반기업회계기준 6.39·6.40), 위험회피회계의 목적과 적용 조건(문단 6.1.1·6.4.1, 6.66), 공정가치위험회피와 현금흐름위험회피(문단 6.5.2·6.5.8·6.5.11), 중소기업 특례(31.4)를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>이연법인세 쉽게 이해하기, 적자 회사도 이연법인세자산을 잡나요? (K-IFRS 1012, 일반기업회계기준 22장)</title>
-<link>https://cpatool.co.kr/kifrs-deferred-tax.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-deferred-tax.html</guid>
-<description>이연법인세가 생기는 이유, 이연법인세자산을 잡을 수 있는 조건과 적자 회사의 판단(K-IFRS 제1012호 문단 15·24·34·35·47·56, 일반기업회계기준 22.10·22.16), 중소기업 특례(31.12), 감가상각 한도 초과 1,000만원 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>가상자산 회계처리, 회사가 산 코인은 어떤 자산인가요? (금융위 감독지침, K-IFRS 1001)</title>
-<link>https://cpatool.co.kr/kifrs-crypto.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-crypto.html</guid>
-<description>가상자산 회계처리 감독지침(2023-12-20 증권선물위원회 의결, 2024-01-01 이후 시작 사업연도부터 적용)의 보유기업 분류, 발행기업 수익인식과 유보 토큰, 거래소 고객위탁 자산, K-IFRS 제1001호 한138.6 주석 공시를 정리했습니다.</description>
 <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
 </item>
 </channel>
