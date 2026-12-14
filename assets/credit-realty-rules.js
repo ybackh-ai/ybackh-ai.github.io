@@ -2,7 +2,7 @@
  * 세액공제·감면 5종 + 부동산·대출 5종 (순수 함수, 브라우저·Node 공용). 근거: docs/65 (2026-11-26 법제처 원문 확인)
  *  rentCredit 월세 세액공제 / specialCredits 의료비·교육비·기부금 / smeSpecialRelief 중소기업 특별세액감면
  *  refundClaim 경정청구 환급 / carryforward 세액공제 이월·최저한세
- *  giftVsSale 부동산 증여 vs 매매(베타) / ltvLimit LTV·DSR 대출 한도(베타) / prepaymentFee 중도상환수수료·갈아타기
+ *  giftVsSale 부동산 증여 vs 매매(베타) / ltvLimit LTV·DSR 대출 한도 / prepaymentFee 중도상환수수료·갈아타기
  *  rentalYield 임대수익률 / subscriptionScore 청약 가점
  * 금액 입력 만원, 결과 원. 브라우저에서는 tax-credit-rules.js, inherit-gift-rules.js, personal-tax-rules.js(tax-tools-rules.js 먼저), finance-rules.js 뒤에 로드.
  */
@@ -201,7 +201,7 @@
     return r;
   }
 
-  // 7. LTV + DSR 대출 한도 (베타) — LTV 비율·상한은 이용자 입력, DSR은 finance-rules dsrLimit
+  // 7. LTV + DSR 대출 한도 — LTV 비율·상한은 이용자 입력, DSR은 finance-rules dsrLimit
   function ltvLimit(input) {
     input = input || {};
     var r = base(), num = reader(r.errors);
@@ -221,7 +221,7 @@
     r.dsrLimitPct = d.limit; r.calcRate = d.calcRate;
     r.status = 'OK';
     r.basis.push('LTV(담보인정비율) = 대출 금액 ÷ 주택 가격, DSR(총부채원리금상환비율) = 모든 대출의 연 원리금 ÷ 연 소득. 실제 한도는 LTV 한도, DSR 한도, 금액 상한 중 가장 작은 금액');
-    r.notes.push('베타: LTV 비율(지역·주택 수·생애최초 여부에 따라 다름), 주택담보대출 금액 상한, 스트레스 금리, 방공제(소액임차보증금) 금액은 금융위원회·금융감독원 규정과 은행 정책에 따라 자주 바뀝니다. 이 계산기는 입력한 기준으로만 계산하니 대출 전에 은행에 확인하세요.');
+    r.notes.push('LTV 비율(지역·주택 수·생애최초 여부에 따라 다름), 주택담보대출 금액 상한, 스트레스 금리, 방공제(소액임차보증금) 금액은 금융위원회·금융감독원 규정과 은행 정책에 따라 자주 바뀝니다. 이 계산기는 입력한 기준으로만 계산하니 대출 전에 은행에 확인하세요.');
     return r;
   }
 

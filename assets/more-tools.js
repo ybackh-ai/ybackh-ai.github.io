@@ -1280,7 +1280,12 @@
         { type: 'number', id: 'prepaid', label: '매달 떼인 소득세 합계 (기납부세액)', unit: '만원', placeholder: '예: 200', hint: '급여명세서의 소득세 합계(지방소득세 제외)' }] },
       { type: 'two', items: [
         { type: 'number', id: 'dependents', label: '기본공제 인원 (본인 포함)', unit: '명', placeholder: '1' },
-        { type: 'number', id: 'children', label: '그중 8세 이상 자녀 수 (자녀세액공제)', unit: '명', placeholder: '0' }] },
+        { type: 'number', id: 'children', label: '그중 9세 이상 자녀 수 (자녀세액공제)', unit: '명', placeholder: '0', hint: '2026년 귀속은 2017년 이전 출생·20세 이하. 2017년생은 부칙 예외가 있어 확실하지 않음' }] },
+      { type: 'fieldset', legend: '올해 출산·입양한 자녀 (해당할 때만)', items: [
+        { type: 'two', items: [
+          { type: 'number', id: 'births1', label: '첫째 (30만원)', unit: '명', placeholder: '0' },
+          { type: 'number', id: 'births2', label: '둘째 (50만원)', unit: '명', placeholder: '0' }] },
+        { type: 'number', id: 'births3', label: '셋째 이상 (1명당 70만원)', unit: '명', placeholder: '0', hint: '출생·입양 신고한 자녀가 몇째인지로 넣습니다' }] },
       { type: 'number', id: 'cardKids', label: '20세 이하 자녀 수 (카드 공제 한도 상향)', unit: '명', placeholder: '비우면 위 자녀 수', hint: '기본공제를 받는 20세 이하 자녀·손자녀' },
       { type: 'fieldset', legend: '카드 사용액 (연)', items: [
         { type: 'two', items: [
@@ -1305,7 +1310,7 @@
     run: function (v) {
       var r = PT().yearEndTax(v);
       if (r.status === 'INVALID') return { r: r };
-      var body = table([['카드 소득공제', won(r.cardDeduction)], ['과세표준', won(r.taxBase)], ['산출세액', won(r.calcTax)], ['근로소득세액공제', won(r.earnedCredit)], ['자녀세액공제', won(r.childCredit)], ['연금계좌세액공제', won(r.pensionCredit)], [r.useStandard ? '표준세액공제' : '특별세액공제 (의료·교육·보험·기부·월세)', won(r.specialCredit)], ['결정세액 (소득세)', won(r.determinedTax), true], [r.refund >= 0 ? '돌려받을 소득세' : '더 낼 소득세', won(Math.abs(r.refund)), true], ['지방소득세 ' + (r.localRefund >= 0 ? '환급' : '추가'), won(Math.abs(r.localRefund))]]);
+      var body = table([['카드 소득공제', won(r.cardDeduction)], ['과세표준', won(r.taxBase)], ['산출세액', won(r.calcTax)], ['근로소득세액공제', won(r.earnedCredit)], ['자녀세액공제', won(r.childCredit)], ['출산·입양 세액공제', won(r.birthCredit)], ['연금계좌세액공제', won(r.pensionCredit)], [r.useStandard ? '표준세액공제' : '특별세액공제 (의료·교육·보험·기부·월세)', won(r.specialCredit)], ['결정세액 (소득세)', won(r.determinedTax), true], [r.refund >= 0 ? '돌려받을 소득세' : '더 낼 소득세', won(Math.abs(r.refund)), true], ['지방소득세 ' + (r.localRefund >= 0 ? '환급' : '추가'), won(Math.abs(r.localRefund))]]);
       var total = r.refund + r.localRefund;
       return { r: r, cls: total >= 0 ? 'target' : 'not-target', title: total >= 0 ? '약 ' + won(total) + '을 돌려받을 것으로 보입니다' : '약 ' + won(-total) + '을 더 낼 것으로 보입니다', sub: '지방소득세 포함 · 결정세액 ' + won(r.determinedTax), body: body, topic: 'tax', label: '연말정산 상담 신청' };
     }

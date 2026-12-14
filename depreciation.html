@@ -44,13 +44,13 @@
       <h1>감가상각 계산기 (세법 상각범위액)</h1>
       <p>법인세법의 상각률표와 내용연수 범위로 연도별 상각범위액을 계산합니다. 장부에 계상한 감가상각비를 넣으면 한도초과액(손금불산입)도 보여 드립니다.</p>
     </div>
-    <p class="basis-date">법령·기준 확인일 2026년 11월 9일 (법제처 현행 법령 기준). 개정이 반영되면 이 날짜를 갱신합니다.</p>
+    <p class="basis-date">법령·기준 확인일 2026년 12월 14일 (법제처 현행 법령 기준: 「법인세법 시행령」 제26조·제28조, 시행규칙 별표4·5·6, 「소득세법 시행령」 제64조). 개정이 반영되면 이 날짜를 갱신합니다.</p>
 
     <section>
       <form id="dp-form" novalidate>
         <fieldset>
           <legend>자산</legend>
-          <div class="field"><label for="category">자산 구분 (법인세법 시행규칙 별표5)</label><select id="category"></select></div>
+          <div class="field"><label for="category">자산 구분 (법인세법 시행규칙 별표5·별표6)</label><select id="category"></select><p class="hint">기계장치 등은 회사 업종으로 고르면 별표6 기준내용연수가 채워집니다. 세부 업종 예외는 <a href="https://www.law.go.kr/법령/법인세법시행규칙" target="_blank" rel="noopener">법제처 원문 별표6</a>으로 확인하세요.</p></div>
           <div class="two">
             <div class="field"><label for="cost">취득가액 (원)</label><input id="cost" type="number" inputmode="numeric" min="1" placeholder="예: 50000000"></div>
             <div class="field"><label for="life">신고 내용연수 (년)</label><input id="life" type="number" inputmode="numeric" min="2" max="60" step="1"><p class="hint" id="life-hint"></p></div>
@@ -60,6 +60,7 @@
             <span class="label">상각방법</span>
             <label class="choice"><input type="radio" name="method" value="db" checked><span>정률법 (건축물 외 유형자산을 신고하지 않으면 정률법)</span></label>
             <label class="choice"><input type="radio" name="method" value="sl"><span>정액법 (건축물은 정액법만)</span></label>
+            <p class="hint">상각방법을 신고하지 않으면 건축물 외 유형자산은 정률법이 적용됩니다(「법인세법 시행령」 제26조제4항제2호, 개인사업자는 「소득세법 시행령」 제64조제4항제2호). 1,000만 원·내용연수 5년이면 첫해 정액법 200만 원, 정률법 451만 원입니다.</p>
           </div>
         </fieldset>
         <fieldset>
@@ -93,7 +94,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p><b>회계사가 만든 회계·세무 계산기</b> · CPA TOOL · 공인회계사 운영</p>
-      <p>이메일 <a href="mailto:ybackh@gmail.com">ybackh@gmail.com</a> · <a href="https://pf.kakao.com/_xgxfENX/chat" target="_blank" rel="noopener">카카오톡 채널 문의</a> · <a href="https://www.youtube.com/@cpatool_cpa?sub_confirmation=1" target="_blank" rel="noopener">유튜브</a> · <a href="https://blog.naver.com/ybackh" target="_blank" rel="noopener">네이버 블로그</a> · <a href="blog.html">블로그 글 모음</a> · <a href="ask.html">질문하기</a> · <a href="https://www.youtube.com/@gongsi_cpa?sub_confirmation=1" target="_blank" rel="noopener">공시 읽는 회계사(유튜브)</a> · <a href="https://www.youtube.com/@founder_cpa?sub_confirmation=1" target="_blank" rel="noopener">창업자 재무 과외(유튜브)</a> · <a href="https://www.youtube.com/@news_cpa?sub_confirmation=1" target="_blank" rel="noopener">회계사가 본 뉴스(유튜브)</a> · <a href="https://www.instagram.com/cpatool/" target="_blank" rel="noopener">인스타그램</a></p>
+      <p>이메일 <a href="mailto:ybackh@gmail.com">ybackh@gmail.com</a> · <a href="https://pf.kakao.com/_xgxfENX/chat" target="_blank" rel="noopener">카카오톡 채널 문의</a> · <a href="https://www.youtube.com/channel/UCH4mhDcgwtCpzoRmPa0hyXw?sub_confirmation=1" target="_blank" rel="noopener">유튜브</a> · <a href="https://blog.naver.com/ybackh" target="_blank" rel="noopener">네이버 블로그</a> · <a href="blog.html">블로그 글 모음</a> · <a href="ask.html">질문하기</a> · <a href="https://www.youtube.com/channel/UCFOe0T3eNu-KaDxneaIarfg?sub_confirmation=1" target="_blank" rel="noopener">공시 읽는 회계사(유튜브)</a> · <a href="https://www.youtube.com/channel/UCzjR65OjsqWx_vlJ9xa7WTA?sub_confirmation=1" target="_blank" rel="noopener">창업자 재무 과외(유튜브)</a> · <a href="https://www.youtube.com/channel/UCFpF5PXpXXycIVbUvMMcT6Q?sub_confirmation=1" target="_blank" rel="noopener">회계사가 본 뉴스(유튜브)</a> · <a href="https://www.instagram.com/cpatool/" target="_blank" rel="noopener">인스타그램</a></p>
       <p>이 사이트의 계산 결과는 참고용이며 법률·회계 자문을 대신하지 않습니다. · <a href="terms.html">이용 조건과 면책</a> · <a href="basis.html">기준일·변경 이력</a> · <a href="privacy.html">개인정보처리방침</a></p>
     </div>
   </footer>

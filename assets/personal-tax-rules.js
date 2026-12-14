@@ -86,14 +86,34 @@
   // 기부금: 소득세법 §59의4④ (15%, 1천만원 초과분 30%)
   function donationCreditOf(don) { return fl(Math.min(don, 1e7) * 0.15 + Math.max(0, don - 1e7) * 0.3); }
 
+  // 자녀세액공제 나이 기준: 소득세법 §59의2①(13세 이상, 2026.4.21 개정), 부칙 법률 제21548호 §2② 연도별 경과조치(2026-12-14 원문 확인).
+  // 부칙 §2③(2017년생은 §2② 적용 안 함)은 해석이 확실하지 않아 반영하지 않음 — 화면 안내만.
+  var CHILD_MIN_AGE = { 2025: 8, 2026: 9, 2027: 10, 2028: 11, 2029: 12 };
+  function childMinAge(year) { return year <= 2025 ? 8 : (CHILD_MIN_AGE[year] || 13); }
+  function childCreditAge(input) {
+    input = input || {};
+    var r = base(), num = reader(r.errors);
+    var age = Math.floor(num(input.age, '자녀 나이'));
+    var year = blank(input.year) ? 2026 : Math.floor(num(input.year, '귀속 연도'));
+    if (r.errors.length) { r.status = 'INVALID'; return r; }
+    r.minAge = childMinAge(year);
+    r.eligible = age >= r.minAge && age <= 20; // 기본공제대상자(§50①3나, 20세 이하)여야 함
+    r.status = r.eligible ? 'TARGET' : 'NOT_TARGET';
+    r.basis.push('「소득세법」 제59조의2제1항, 제50조제1항제3호나목, 부칙(법률 제21548호, 2026.4.21) 제2조');
+    return r;
+  }
+
   function yearEndTax(input) {
     input = input || {};
     var r = base(), num = reader(r.errors);
     var g = num(input.salary, '총급여', { positive: true }) * MAN;
     var pre = num(input.prepaid, '기납부세액(원천징수된 소득세)', { optional: true }) * MAN;
     var dep = Math.max(1, Math.floor(num(input.dependents, '기본공제 인원', { optional: true, def: 1 })));
-    var kids = Math.floor(num(input.children, '8세 이상 자녀 수', { optional: true }));
-    // 카드 한도의 "자녀등" = 20세 이하 직계비속(기본공제 대상) — 조특령 §121의2⑱. 비우면 8세 이상 자녀 수로 대신함
+    var kids = Math.floor(num(input.children, childMinAge(2026) + '세 이상 자녀 수', { optional: true }));
+    var b1 = Math.floor(num(input.births1, '올해 출산·입양한 첫째', { optional: true }));
+    var b2 = Math.floor(num(input.births2, '올해 출산·입양한 둘째', { optional: true }));
+    var b3 = Math.floor(num(input.births3, '올해 출산·입양한 셋째 이상', { optional: true }));
+    // 카드 한도의 "자녀등" = 20세 이하 직계비속(기본공제 대상) — 조특령 §121의2⑱. 비우면 자녀세액공제 자녀 수로 대신함
     var cardKids = blank(input.cardKids) ? kids : Math.floor(num(input.cardKids, '20세 이하 자녀 수'));
     var insIn = blank(input.insurance) ? null : num(input.insurance, '본인 부담 4대보험료(연)') * MAN;
     var C = num(input.credit, '신용카드', { optional: true }) * MAN, D = num(input.debit, '체크카드·현금영수증', { optional: true }) * MAN;
@@ -111,6 +131,7 @@
     r.calcTax = TT.incomeTax(r.taxBase);
     r.earnedCredit = earnedCredit(r.calcTax, g);
     r.childCredit = kids <= 0 ? 0 : kids === 1 ? 250000 : 550000 + (kids - 2) * 400000;
+    r.birthCredit = Math.max(0, b1) * 300000 + Math.max(0, b2) * 500000 + Math.max(0, b3) * 700000; // §59의2③
     var penEl = Math.min(pen * MAN, 9e6); // 연금저축(600만원 이내)·IRP 합계 입력, 900만원 한도
     r.pensionCredit = fl(penEl * (g <= 5.5e7 ? 0.15 : 0.12));
     r.medicalCredit = medicalCreditOf(g, medG, medS).credit;
@@ -121,15 +142,16 @@
     var special = r.medicalCredit + r.educationCredit + r.insuranceCredit + r.donationCredit + r.rentCredit;
     r.useStandard = special < 130000;
     r.specialCredit = r.useStandard ? 130000 : special;
-    r.determinedTax = Math.max(0, r.calcTax - r.earnedCredit - r.childCredit - r.pensionCredit - r.specialCredit);
+    r.determinedTax = Math.max(0, r.calcTax - r.earnedCredit - r.childCredit - r.birthCredit - r.pensionCredit - r.specialCredit);
     r.localTax = fl(r.determinedTax * 0.1);
     r.refund = pre - r.determinedTax;
     r.localRefund = fl(pre * 0.1) - r.localTax;
     r.status = r.refund >= 0 ? 'REFUND' : 'PAY';
-    r.basis.push('「소득세법」 제47조(근로소득공제), 제50조(기본공제), 제51조의3·제52조(보험료 공제), 제55조(세율), 제59조(근로소득세액공제), 제59조의2(자녀 1명 25만·2명 55만·3명부터 1명당 40만), 제59조의3(연금계좌), 제59조의4(보험 12%·의료비 3% 초과분 15%·교육비 15%·기부금 15/30%, 표준세액공제 13만원)');
+    r.basis.push('「소득세법」 제47조(근로소득공제), 제50조(기본공제), 제51조의3·제52조(보험료 공제), 제55조(세율), 제59조(근로소득세액공제), 제59조의2(자녀 1명 25만·2명 55만·3명부터 1명당 40만, 2026년 귀속은 9세 이상 — 부칙 법률 제21548호 제2조, 출산·입양 첫째 30만·둘째 50만·셋째 이상 70만), 제59조의3(연금계좌), 제59조의4(보험 12%·의료비 3% 초과분 15%·교육비 15%·기부금 15/30%, 표준세액공제 13만원)');
     r.basis.push('「조세특례제한법」 제126조의2(신용카드 등 총급여 25% 초과분, 신용 15%·체크·현금 30%·전통시장·대중교통 40%·문화 30%, 한도 300만/250만원, 자녀 수별 한도, 전통시장·대중교통 추가 한도), 제95조의2(월세 15%·17%, 연 1천만원 한도)');
     r.notes.push('4대보험료를 넣지 않으면 2026년 요율로 총급여에서 추정합니다. 교육비·의료비는 대상자별 한도와 요건을 맞춘 금액을 넣으세요(교육비 1명당 한도 등은 계산하지 않음).');
     r.notes.push('카드 공제 자녀별 한도·추가 한도와 월세 공제 개정(2025년 12월)은 2026년 사용·지급분부터 적용됩니다(조특법 부칙 법률 제21223호 제17조·제47조). 카드 한도의 자녀는 20세 이하 직계비속으로 기본공제 대상인 사람입니다(조특법 시행령 제121조의2제18항).');
+    r.notes.push('자녀세액공제 나이는 2026년 귀속 9세 이상(2027년 10세, 2028년 11세, 2029년 12세, 2030년부터 13세)입니다. 해당 연도 중 그 나이가 되는 날이 있으면 됩니다(제53조제5항, 2026년은 2017년 이전 출생). 2017년생 자녀는 부칙 제2조제3항 예외가 있어 공제 여부가 확실하지 않으니 원문과 회사 안내를 확인하세요.');
     r.notes.push('주택자금 공제, 정치자금, 중소기업 취업자 감면, 교육비 1명당 한도는 계산하지 않습니다. 해당하면 실제 세금은 더 줄어듭니다.');
     return r;
   }
@@ -272,7 +294,7 @@
     return r;
   }
 
-  var api = { rentCreditOf: rentCreditOf, medicalCreditOf: medicalCreditOf, donationCreditOf: donationCreditOf, pensionCredit: pensionCredit, yearEndTax: yearEndTax, freelancerTax: freelancerTax, foreignStockTax: foreignStockTax, homeSaleTax: homeSaleTax, acquisitionTax: acquisitionTax, VERSION: VERSION };
+  var api = { rentCreditOf: rentCreditOf, medicalCreditOf: medicalCreditOf, donationCreditOf: donationCreditOf, pensionCredit: pensionCredit, childCreditAge: childCreditAge, yearEndTax: yearEndTax, freelancerTax: freelancerTax, foreignStockTax: foreignStockTax, homeSaleTax: homeSaleTax, acquisitionTax: acquisitionTax, VERSION: VERSION };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PersonalTaxRules = api;
 })(this);

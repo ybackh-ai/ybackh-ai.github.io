@@ -1,6 +1,6 @@
 /*
  * 대출·부동산 거래 4종 (순수 함수, 브라우저·Node 공용). 근거: docs/63 (2026-11-20 확인)
- *  loanRepayment 대출 상환 / dsrLimit DSR 대출 한도(베타) / rentConversion 전월세 전환 / brokerageFee 중개보수
+ *  loanRepayment 대출 상환 / dsrLimit DSR 대출 한도 / rentConversion 전월세 전환 / brokerageFee 중개보수
  * 금액 입력 만원, 결과 원.
  */
 (function (root) {
@@ -61,7 +61,7 @@
     return r;
   }
 
-  // 2. DSR 대출 한도 (베타)
+  // 2. DSR 대출 한도 (기준값은 이용자 입력)
   function dsrLimit(input) {
     input = input || {};
     var r = base(), num = reader(r.errors);
@@ -86,7 +86,7 @@
     r.limit = lim;
     r.status = 'OK';
     r.basis.push('DSR(총부채원리금상환비율) = 모든 대출의 연간 원리금 상환액 ÷ 연 소득. 원리금균등 상환으로 계산');
-    r.notes.push('DSR 기준(은행권 40% 등)과 스트레스 금리, 소득 인정 방식, 대출 종류별 만기 산정은 금융위원회·금융감독원 규정과 금융회사 정책에 따르며 자주 바뀝니다. 이 계산기는 이용자가 넣은 기준으로만 계산합니다(베타). LTV(담보인정비율) 한도는 따로 확인하세요.');
+    r.notes.push('DSR 기준(은행권 40% 등)과 스트레스 금리, 소득 인정 방식, 대출 종류별 만기 산정은 금융위원회·금융감독원 규정과 금융회사 정책에 따르며 자주 바뀝니다. 이 계산기는 이용자가 넣은 기준으로만 계산합니다. LTV(담보인정비율) 한도는 따로 확인하세요.');
     return r;
   }
 

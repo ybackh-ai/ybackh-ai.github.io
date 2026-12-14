@@ -25,14 +25,14 @@
       ['registration-tax.html', '법인 설립·증자 등록면허세'], ['interim-tax.html', '법인세 중간예납'], ['semiannual-withholding.html', '원천세 반기납부 대상'],
     ] },
     { group: '인사·노무·사회보험', tone: 'amber', items: [
-      ['annual-leave.html', '연차 일수·연차수당'], ['min-wage.html', '주휴수당·최저임금 월급'], ['unemployment-benefit.html', '실업급여(구직급여)', 1], ['parental-leave.html', '육아휴직 급여'],
+      ['annual-leave.html', '연차 일수·연차수당'], ['min-wage.html', '주휴수당·최저임금 월급'], ['unemployment-benefit.html', '실업급여(구직급여)'], ['parental-leave.html', '육아휴직 급여'],
       ['national-pension.html', '국민연금 예상 수령액', 1], ['health-insurance.html', '지역가입자 건강보험료', 1],
       ['overtime-pay.html', '연장·야간·휴일수당'], ['hourly-wage.html', '월급 → 시급·통상임금'], ['dismissal-notice.html', '해고예고수당'], ['maternity-leave.html', '출산전후휴가 급여'],
       ['shutdown-allowance.html', '휴업수당'], ['dc-pension.html', '퇴직연금 DC 부담금'], ['work-hours.html', '주 52시간 점검'],
     ] },
     { group: '부동산·대출', tone: 'green', items: [
-      ['loan-repayment.html', '대출 이자·상환 계산기'], ['dsr-limit.html', 'DSR 대출 한도', 1], ['rent-conversion.html', '전월세 전환'], ['brokerage-fee.html', '중개보수(복비)'],
-      ['gift-vs-sale.html', '부동산 증여 vs 매매', 1], ['ltv-limit.html', '주택담보대출 한도 (LTV+DSR)', 1], ['prepayment-fee.html', '중도상환수수료·갈아타기'], ['rental-yield.html', '임대수익률'], ['subscription-score.html', '청약 가점'],
+      ['loan-repayment.html', '대출 이자·상환 계산기'], ['dsr-limit.html', 'DSR 대출 한도'], ['rent-conversion.html', '전월세 전환'], ['brokerage-fee.html', '중개보수(복비)'],
+      ['gift-vs-sale.html', '부동산 증여 vs 매매', 1], ['ltv-limit.html', '주택담보대출 한도 (LTV+DSR)'], ['prepayment-fee.html', '중도상환수수료·갈아타기'], ['rental-yield.html', '임대수익률'], ['subscription-score.html', '청약 가점'],
     ] },
     { group: '개인 세금 (직장인·프리랜서·투자자)', tone: 'pink', items: [
       ['year-end-tax.html', '연말정산 미리보기'], ['pension-credit.html', '연금저축·IRP 세액공제'], ['freelancer-tax.html', '프리랜서 3.3% 환급'], ['foreign-stock-tax.html', '해외주식 양도소득세'], ['home-sale-tax.html', '1주택 양도세·다주택 중과', 1], ['acquisition-tax.html', '주택 취득세'],
