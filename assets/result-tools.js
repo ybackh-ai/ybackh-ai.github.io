@@ -183,7 +183,7 @@
     'audit-check': [['na1372CT4-Y', '외부감사 대상 기준 2026']],
     'audit-schedule': [['g00Jzp8dk9s', '외부감사 일정 2027']],
     'icfr-check': [['Uwb2920JhAg', '내부회계관리제도 적용 대상']],
-    'audit-designation': [['H9MOvR5-oaA', '감사인 지정 대상']],
+    'audit-designation': [['a_JIeosDP-Q', '감사인 지정 대상']],
     'governance': [['dOBL4-aVnT8', '상근감사·감사위원회 설치 의무']],
     'consolidation': [['Iu2S_PEpizU', '연결재무제표 작성 대상']],
     'tax-penalty': [['WzrP56h5T5M', '가산세 줄이는 법']],
