@@ -200,7 +200,7 @@
     'depreciation': [['H6CH7fJS7vg', '감가상각비 세법 한도']],
     'option-limit': [['kSwlBvD94C0', '스톡옵션 부여 한도와 행사 세금'], ['oyzOLHEmf98', '스톡옵션 풀과 법정 한도 (창업자 재무 과외)']],
     'stock-option-tax': [['kSwlBvD94C0', '스톡옵션 부여 한도와 행사 세금']],
-    'stock-option': [['WyMopcdTxLA', '스톡옵션 공정가치 계산']],
+    'stock-option': [['hDNpP6PXdm4', '스톡옵션 공정가치 계산']],
     'inherit-gift': [['N-85bgrYViY', '상속세 과세표준 20억이면 얼마?'], ['18M7hatx9vQ', '자녀 증여세 2026']],
     'loan-interest': [['MzhaOL9z0XE', '가지급금 인정이자 2026'], ['5kaxcXa1gIk', '대표 가지급금 1억, 이자 안 내면? (창업자 재무 과외)']],
     'capital-impairment': [['ivgUEVG_81o', '자본잠식 뜻과 계산법'], ['pw_ysXnu3Do', '파라타항공 분기 손실 494억→184억 (공시 해설)']],
