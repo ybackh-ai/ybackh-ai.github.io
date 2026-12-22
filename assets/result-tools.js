@@ -213,7 +213,7 @@
     'rcps-cb': [['fB4d5huspeU', 'RCPS 회계처리'], ['zyaT4o7zqYU', 'RCPS 투자받았는데 자본잠식? (창업자 재무 과외)']],
     'angel-deduction': [['3d-fY5VxBQE', '엔젤투자 소득공제']],
     'share-transfer-tax': [['-_LOiatBtSI', '비상장주식 양도소득세']],
-    'safe-conversion': [['i9VvLNNMRuo', 'SAFE 투자 전환 주식수'], ['g8YU4whirZI', 'SAFE 캡·할인 (창업자 재무 과외)']],
+    'safe-conversion': [['HmZ6d5DwWU4', 'SAFE 투자 전환 주식수'], ['g8YU4whirZI', 'SAFE 캡·할인 (창업자 재무 과외)']],
     'dcf': [['mswv7VT3UTE', 'DCF vs 유사기업 멀티플']],
     'multiples': [['mswv7VT3UTE', 'DCF vs 유사기업 멀티플']],
     'related-price': [['XuTj4Ie9wtc', '특수관계인 주식 거래 시가']],
