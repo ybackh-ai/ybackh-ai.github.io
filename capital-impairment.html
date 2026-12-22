@@ -23,7 +23,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f4e9c%27/%3E%3Cpath d=%27M9 16.5l5 5 9-11%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
     <!-- jsonld:start -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"자본잠식·채무초과 진단","url":"https://cpatool.co.kr/capital-impairment.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"자본잠식은 적자가 쌓여 자본총계가 자본금보다 작아진 상태입니다. 자본금과 자본총계만 넣으면 자본잠식률, 부분잠식·전액잠식, 채무초과 여부를 바로 계산합니다. 회원가입 없이 무료입니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"회계사가 만든 회계·세무 계산기","url":"https://cpatool.co.kr/","description":"공인회계사가 운영하는 무료 회계·세무 계산기"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"회계 도구","item":"https://cpatool.co.kr/"},{"@type":"ListItem","position":2,"name":"자본잠식·채무초과 진단","item":"https://cpatool.co.kr/capital-impairment.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"자본잠식이면 배당할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"순자산이 자본금과 준비금 합계보다 적으면 상법상 배당가능이익이 없습니다. 배당가능이익 도구를 함께 보세요."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"자본잠식·채무초과 진단","url":"https://cpatool.co.kr/capital-impairment.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"자본잠식은 적자가 쌓여 자본총계가 자본금보다 작아진 상태입니다. 자본금과 자본총계만 넣으면 자본잠식률, 부분잠식·전액잠식, 채무초과 여부를 바로 계산합니다. 회원가입 없이 무료입니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"회계사가 만든 회계·세무 계산기","url":"https://cpatool.co.kr/","description":"공인회계사가 운영하는 무료 회계·세무 계산기"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"회계 도구","item":"https://cpatool.co.kr/"},{"@type":"ListItem","position":2,"name":"자본잠식·채무초과 진단","item":"https://cpatool.co.kr/capital-impairment.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"자본잠식이면 배당할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"순자산이 자본금과 준비금 합계보다 적으면 상법상 배당가능이익이 없습니다. 배당가능이익 도구를 함께 보세요."}},{"@type":"Question","name":"자본잠식률이 100%를 넘을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"자본총계가 마이너스이면 잠식률은 100%를 넘습니다. 자본금 1,000, 자본총계 -300이면 잠식률은 130%이고, 이때는 채무초과 금액(300)을 함께 보는 것이 의미가 있습니다."}},{"@type":"Question","name":"무상감자만 하면 채무초과가 해소되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 무상감자는 자본금과 결손금을 서로 지우는 것이라 자본총계는 그대로입니다. 자본총계가 마이너스인 채무초과는 유상증자, 채무면제, 이익 발생 등으로 자본총계 자체가 늘어야 벗어날 수 있습니다."}}]}]}</script>
   <!-- jsonld:end -->
 </head>
 <body>
@@ -44,7 +44,7 @@
       <h1>자본잠식·채무초과 진단</h1>
       <p>자본금과 자본총계(또는 자산·부채 총계)를 넣으면 자본잠식률과 부분·전액잠식, 채무초과 여부를 계산합니다. 투자계약 위반 사유 점검, 상장사 관리종목 요건 확인, 증자 규모 검토의 출발점으로 쓰세요. 단위는 자유롭게 맞춰 넣으세요.</p>
     </div>
-    <p class="basis-date">법령·기준 확인일 2026년 11월 4일 (법제처 현행 법령 기준). 개정이 반영되면 이 날짜를 갱신합니다.</p>
+    <p class="basis-date">법령·기준 확인일 2026년 12월 22일 (법제처 현행 법령 기준). 개정이 반영되면 이 날짜를 갱신합니다.</p>
 
     <section>
       <form id="ci-form" novalidate>
@@ -67,8 +67,20 @@
       <h2 id="guide-h">자본잠식이란</h2>
       <p>자본총계가 자본금보다 작으면 자본잠식, 자본총계가 0보다 작으면(부채가 자산보다 많으면) 완전자본잠식·채무초과입니다. 자본잠식률 = (자본금 − 자본총계) ÷ 자본금입니다.</p>
       <p>자본잠식은 투자계약의 위반 사유, 상장회사 관리종목 요건, 금융기관 여신 심사에 영향을 줍니다.</p>
+      <h3>계산 예시</h3>
+      <p>자본금 1,000, 자본총계 400을 넣으면 잠식액 600, 자본잠식률 <b>60%</b>로 부분잠식입니다. 자본총계를 모르면 자산총계와 부채총계를 넣어도 됩니다. 자본금 1,000, 자산총계 5,000, 부채총계 5,300이면 자본총계는 -300이 되어 자본금이 전액 잠식되었고(잠식률 130%), 부채가 자산보다 300 많은 채무초과입니다. 반대로 자본금 200, 자본총계 300이면 잠식이 없습니다.</p>
+      <h3>부분잠식, 전액잠식, 채무초과는 어떻게 다른가요</h3>
+      <ul><li><b>부분잠식</b>: 자본총계가 0보다 크지만 자본금보다 작습니다. 쌓인 결손금이 자본잉여금 등을 넘어 자본금 일부를 깎아 먹은 상태입니다.</li><li><b>전액잠식</b>: 자본총계가 0 이하입니다. 자본금이 모두 결손금으로 사라진 상태입니다.</li><li><b>채무초과</b>: 자본총계가 0보다 작아 부채총계가 자산총계보다 많습니다. 법인은 부채 총액이 자산 총액을 넘으면 파산선고를 받을 수 있는 원인이 됩니다(「채무자 회생 및 파산에 관한 법률」 제306조제1항). 실제 파산 여부는 법원 판단과 회사 상황에 따라 다릅니다.</li></ul>
+      <h3>자본잠식을 해소하는 방법</h3>
+      <p>쌓인 준비금이 있다면 먼저 결손 보전에 쓸 수 있습니다. 상법상 자본준비금과 이익준비금은 자본금의 결손 보전에 충당하는 경우 외에는 처분하지 못합니다(「상법」 제460조). 그다음은 주식 수를 줄여 결손금을 지우는 무상감자와, 새 돈을 넣는 유상증자입니다.</p>
+      <p>결손 보전을 위한 감자는 주주총회 보통결의로 할 수 있고(같은 법 제438조제2항, 제368조제1항), 채권자 이의 절차도 거치지 않습니다(같은 법 제439조제2항 단서). 다만 무상감자는 자본총계를 늘리지 않으므로 채무초과에서 벗어나려면 유상증자나 이익이 필요합니다. 자세한 차이는 <a href="column-capital-impairment-fix.html">자본잠식 해소 방법 칼럼</a>에 정리했습니다.</p>
+      <h3>계산 전에 확인할 것</h3>
+      <ul><li><b>자본금과 자본총계 구분</b>: 자본금은 액면금액 × 발행주식 수입니다. 주식발행초과금 같은 자본잉여금은 자본금에 넣지 않습니다.</li><li><b>결산 전 숫자 주의</b>: 기말 결산 분개(감가상각, 충당부채, 법인세비용)를 하기 전 시산표로 보면 잠식률이 실제보다 낮게 나올 수 있습니다.</li><li><b>연결과 별도</b>: 지배회사는 연결재무제표와 별도재무제표의 자본총계가 다릅니다. 투자계약이나 대출약정이 어느 재무제표를 기준으로 하는지 먼저 확인하세요.</li></ul>
       <h3>자주 묻는 질문</h3>
-      <details><summary>자본잠식이면 배당할 수 있나요?</summary><p>순자산이 자본금과 준비금 합계보다 적으면 상법상 배당가능이익이 없습니다. 배당가능이익 도구를 함께 보세요.</p></details>
+      <details><summary>자본잠식이면 배당할 수 있나요?</summary><p>순자산이 자본금과 준비금 합계보다 적으면 상법상 배당가능이익이 없습니다. 배당 한도는 대차대조표 순자산액에서 자본금, 적립된 자본준비금·이익준비금 등을 뺀 금액이고(「상법」 제462조제1항), 이를 넘겨 배당하면 회사채권자가 반환을 청구할 수 있습니다(같은 조 제3항). 배당가능이익 도구를 함께 보세요.</p></details>
+      <details><summary>자본잠식률이 100%를 넘을 수 있나요?</summary><p>자본총계가 마이너스이면 잠식률은 100%를 넘습니다. 자본금 1,000, 자본총계 -300이면 잠식률은 130%이고, 이때는 채무초과 금액(300)을 함께 보는 것이 의미가 있습니다.</p></details>
+      <details><summary>무상감자만 하면 채무초과가 해소되나요?</summary><p>아닙니다. 무상감자는 자본금과 결손금을 서로 지우는 것이라 자본총계는 그대로입니다. 자본총계가 마이너스인 채무초과는 유상증자, 채무면제, 이익 발생 등으로 자본총계 자체가 늘어야 벗어날 수 있습니다.</p></details>
+      <details><summary>잠식률 50% 이상이면 무엇이 문제인가요?</summary><p>상장회사라면 거래소 상장규정의 관리종목 지정 사유에 해당할 수 있습니다. 비상장회사도 투자계약이나 대출약정에 잠식률 기준이 들어 있는 경우가 많으니 계약서 조항을 확인하세요. 규정 원문은 이 사이트에서 확인하지 못했으므로 해당 규정을 직접 확인하셔야 합니다.</p></details>
       <p class="hint">근거 조문과 확인일은 <a href="basis.html">기준일·변경 이력</a>에서, 실제 사례 검토는 <a href="contact.html">상담 신청</a>으로 문의하실 수 있습니다.</p>
     </section>
     <!-- guide:end -->
