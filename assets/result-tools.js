@@ -188,7 +188,7 @@
     'consolidation': [['Iu2S_PEpizU', '연결재무제표 작성 대상']],
     'tax-penalty': [['WzrP56h5T5M', '가산세 줄이는 법']],
     'entertainment': [['3ZsySOhHQaE', '접대비 한도·법인차 비용']],
-    'business-car': [['XDj-NAakgzE', '8천만원 법인차, 비용 인정은?']],
+    'business-car': [['xdPm5JQ35cQ', '8천만원 법인차, 비용 인정은?']],
     'withholding': [['Lds-a6RJgaM', '원천징수 3.3% vs 8.8%']],
     'employment-credit': [['Du8IGmdyoYI', '통합고용세액공제 2026']],
     'investment-credit': [['_MXdvDXtwpQ', '통합투자세액공제 2026']],
@@ -248,7 +248,7 @@
     'severance-pay': [['ToufaG9vQs0', '5년 다닌 직원 퇴직금 (창업자 재무 과외)']],
     'sme-employee-tax': [['pNZichAliOk', '청년 직원 소득세 90% 감면 (창업자 재무 과외)']],
     'exit-waterfall': [['MgTVYO7H88o', '드래그얼롱·태그얼롱 (창업자 재무 과외)'], ['Gigc01bhcn4', '청산우선권, 100억에 팔면 창업자 몫은? (창업자 재무 과외)'], ['vYAw9UAwBLI', '왓츠앱 창업자는 얼마 받았나 (엑싯 정산서)']],
-    'cap-table': [['HKSDkSvvmMY', '투자 세 번 받으면 창업자 지분은? (창업자 재무 과외)']],
+    'cap-table': [['yU5LdpBbTjQ', '투자 세 번 받으면 창업자 지분은? (창업자 재무 과외)']],
     'foreign-stock-tax': [['tB3vWykbvXs', '해외주식 손실, 12월 안에 팔면?']],
     'runway': [['sUUiRJ0AvqM', '런웨이·번레이트 (창업자 재무 과외)']],
   };
