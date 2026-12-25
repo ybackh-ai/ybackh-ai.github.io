@@ -223,7 +223,7 @@
     'fin-ratio': [['I07k-BbmdTM', '은행·투자자가 먼저 보는 재무비율'], ['gdv6mj0fu2A', '부채비율·유동비율 읽는 법 (공시 해설)'], ['QVcbOTq33Co', '영업이익 늘었는데 순이익 감소, 한화오션 (공시 해설)']],
     'lease': [['4fPbUu3Y5jg', '리스 회계처리, 월세 200만원 사무실']],
     'allowance': [['KDKxXwrS84I', '대손충당금 계산']],
-    'retirement': [['ybWhwGgwACY', '퇴직급여충당부채 계산']],
+    'retirement': [['IigoYHpZd_c', '퇴직급여충당부채 계산']],
     'deferred-tax': [['FQRIR6Pqxlk', '이연법인세 계산']],
     'revenue-check': [['B4X-sjYsFAY', '수익인식 기준 K-IFRS 1115']],
     'succession': [['iWNTuZ_BdpQ', '가업상속공제 요건'], ['LFN9xZb9eo0', '가업상속공제 1,000억, 30년 요건 (뉴스 해설)']],
