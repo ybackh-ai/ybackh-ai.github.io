@@ -231,7 +231,7 @@
     'impairment': [['ulx9YICSw3U', '영업권 손상검사']],
     'external-valuation': [['kDsrVZPZNHo', '자본시장법 외부평가 대상']],
     'merger-price': [['ktLNlK-3Poc', '상장사 합병가액 계산']],
-    'pf-feasibility': [['Jvd5G8h6gw0', '부동산 PF 사업성 계산']],
+    'pf-feasibility': [['bC_snqHgDLw', '부동산 PF 사업성 계산']],
     'qualified-reorg': [['oNgPfkCLArQ', '적격합병 요건']],
     'audit-fee': [['fBPjumbp4b0', '외부감사 보수는 어떻게 정해질까']],
     'exec-retirement': [['JHSpRbSZC40', '임원 퇴직금 한도 2026'], ['B5l_Yx04tSY', '임원 퇴직금 5억, 비용 인정은?']],
