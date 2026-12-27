@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var R = window.AuditRules;
+  var P = window.AuditReport;
+  var KAKAO_CHAT = 'https://pf.kakao.com/_xgxfENX/chat';
   var form = document.getElementById('audit-form');
   var errorBox = document.getElementById('errors');
   var resultBox = document.getElementById('result');
@@ -26,6 +28,22 @@
   }
   form.addEventListener('change', syncType);
   syncType();
+
+  // 감사받을 사업연도(2026-12-27): 결산월을 바꾸면 해당 연도를 다시 고른다(직접 고른 뒤에는 그대로 둠)
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var thisYear = Number(today().slice(0, 4)), yearPicked = false;
+  for (var y = thisYear - 1; y <= thisYear + 2; y++) form.fyEndYear.add(new Option(y + '년', y));
+  function syncYear() {
+    if (!yearPicked) {
+      var dy = P.defaultYear(today(), Number(form.fyEndMonth.value));
+      Array.prototype.forEach.call(form.fyEndYear.options, function (o) { o.defaultSelected = o.selected = Number(o.value) === dy; });
+    }
+    var p = P.plan({ companyType: 'stock', fyEndMonth: form.fyEndMonth.value, fyEndYear: form.fyEndYear.value, firstAudit: true, today: today() });
+    document.getElementById('fy-note').textContent = P.kdate(p.fyStart) + '부터 ' + P.kdate(p.fyEnd) + '까지 감사받아야 하는지를, ' + P.kdate(p.prevEnd) + '에 끝나는 직전 사업연도 숫자로 판정합니다.';
+  }
+  form.fyEndYear.addEventListener('change', function () { yearPicked = true; syncYear(); });
+  form.fyEndMonth.addEventListener('change', syncYear);
+  syncYear();
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -69,8 +87,11 @@
   function render(r, input) {
     var v = VERDICT[r.status];
     var html = '';
-    html += '<div class="result-head"><p class="verdict">' + v.title + '</p><p>' + esc(r.reason) + '</p></div>';
+    var plan = P.plan({ companyType: input.companyType, fyEndMonth: form.fyEndMonth.value, fyEndYear: form.fyEndYear.value, firstAudit: form.firstAudit.checked, today: today() });
+    var fy = P.kdate(plan.fyStart) + ' ~ ' + P.kdate(plan.fyEnd);
+    html += '<div class="result-head"><p class="verdict">' + v.title + '</p><p>' + esc(r.reason) + '</p><p>사업연도: ' + fy + '</p></div>';
     html += '<div class="result-body">';
+    if (r.status === 'TARGET') html += '<div class="todo"><b>' + esc(plan.todo.title) + '</b> ' + esc(plan.todo.text) + '</div>';
 
     if (r.criteria.length) {
       html += '<h3>기준별 해당 여부 <span class="hint" style="display:inline">(' + (r.appliedRule === 'llc' ? '유한회사 기준: 5개 중 3개 이상' : '주식회사 기준: 4개 중 2개 이상') + ', 해당 ' + r.metCount + '개)</span></h3>';
@@ -81,6 +102,12 @@
           '</td></tr>';
       });
       html += '</tbody></table>';
+    }
+
+    if (r.status === 'TARGET') {
+      html += '<h3>챙겨야 할 기한</h3><table class="steps"><tbody>' + plan.rows.map(function (x) {
+        return '<tr><td><b>' + esc(x.when) + '</b></td><td>' + esc(x.title) + '<span class="hint">' + esc(x.basis) + '</span></td></tr>';
+      }).join('') + '</tbody></table><p class="hint">12개월 사업연도 기준이며 공휴일은 반영하지 않았습니다. 정기총회일을 넣어 날짜로 보시려면 <a href="audit-schedule.html">외부감사 일정 계산기</a>를 이용하세요.</p>';
     }
 
     html += '<h3>판정 근거</h3><ul class="basis">' + r.basis.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
@@ -95,13 +122,21 @@
       '종업원 수 산정 범위, 사업연도 기간, 면제 사유 해당 여부 등은 개별 사실관계에 따라 달라질 수 있으므로, 최종 판단은 공인회계사와 상담하시기 바랍니다. ' +
       '(판정 기준일: ' + r.version + ')</div>';
 
-    html += '<div class="btn-row" style="margin-top:16px"><a class="btn" id="go-contact" href="contact.html?topic=audit">이 결과로 상담 신청하기</a>' +
-      '<button type="button" class="btn secondary" data-print onclick="window.print()">결과 인쇄</button></div>';
+    // 카카오톡으로 검토 요청: 보낼 글을 먼저 보여 주고, 방문자가 직접 붙여 넣어 보낸다(자동 전송 없음)
+    var msg = '외부감사 판정 결과 검토를 부탁드립니다.\n' + (input.companyType === 'llc' ? '유한회사' : '주식회사') + ', 사업연도 ' + fy +
+      '\n' + (r.criteria.length ? r.criteria.map(function (c) { return c.label.split(' ')[0] + ' ' + R.fmt(c.value) + c.unit; }).join(', ') : r.reason) +
+      '\n판정: ' + v.title + (form.firstAudit.checked ? '\n직전 사업연도에 외부감사를 받지 않음' : '\n직전 사업연도에 외부감사를 받음');
+    html += '<div class="review no-print"><h3>이 결과, 공인회계사에게 검토받기</h3>' +
+      '<p>버튼을 누르면 아래 내용이 복사되고 카카오톡 상담창이 열립니다. 붙여 넣어 보내시기 전까지는 아무것도 전달되지 않습니다.</p>' +
+      '<pre id="review-msg">' + esc(msg) + '</pre>' +
+      '<a class="btn kakao" id="review-kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener">내용 복사하고 카카오톡 열기</a>' +
+      '<p class="hint" id="review-state" role="status"></p></div>';
     html += '</div>';
 
     resultBox.className = 'result ' + v.cls;
     resultBox.innerHTML = html;
     resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('review-kakao').addEventListener('click', function () { copyText(msg, document.getElementById('review-state')); });
 
     // 상담 폼으로 결과 요약 전달 (같은 탭 세션 한정)
     var summary = '[외부감사 대상 판정기 결과] ' + v.title + '\n- ' + r.reason +
@@ -110,13 +145,22 @@
     try { sessionStorage.setItem('auditCheckSummary', summary); } catch (err) { /* 저장 불가 환경 무시 */ }
   }
 
+  function copyText(text, state) {
+    // 새 창이 열리면 비동기 복사가 끊길 수 있어, 바로 끝나는 방식부터 쓴다
+    var ta = document.createElement('textarea'), ok = false;
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (err) { /* 지원 안 함 */ }
+    document.body.removeChild(ta);
+    if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).then(function () { state.textContent = '내용을 복사했습니다. 카카오톡 상담창에 붙여 넣어 보내 주세요.'; }, function () { /* 아래 안내 유지 */ });
+    state.textContent = ok ? '내용을 복사했습니다. 카카오톡 상담창에 붙여 넣어 보내 주세요.' : '자동 복사가 되지 않았습니다. 위 내용을 길게 눌러 복사해 주세요.';
+  }
+
   function nextSteps(status) {
     if (status === 'TARGET') {
       return '<ul class="basis">' +
-        '<li>외부감사 대상 회사는 원칙적으로 <b>사업연도 개시일부터 45일 이내</b>에 감사인을 선임해야 합니다(외감법 제10조제1항). 감사위원회 설치 의무가 있는 회사는 사업연도 개시일 이전입니다.</li>' +
-        '<li><b>직전 사업연도에 회계감사를 받지 않은 회사</b>(처음 감사받는 회사)는 사업연도 개시일부터 4개월 이내에 선임해야 합니다(외감법 제10조제2항).</li>' +
+        '<li>감사위원회 설치 의무가 있는 회사는 위 기한과 달리 <b>사업연도 개시일 이전</b>에 감사인을 선임해야 합니다(외감법 제10조제1항).</li>' +
         '<li>처음 감사를 받는 경우 기초잔액 검증, 회계정책 정비 등 준비할 사항이 많으므로 미리 상담받으시길 권합니다.</li>' +
-        '<li><a href="audit-schedule.html">외부감사 일정 계산기</a>로 선임부터 감사보고서까지 기한을 날짜로 확인해 보세요.</li>' +
         '<li><a href="audit-prep.html">첫 외부감사 준비 체크리스트</a>로 미리 챙길 자료를 확인해 보세요.</li></ul>';
     }
     if (status === 'NOT_TARGET') {

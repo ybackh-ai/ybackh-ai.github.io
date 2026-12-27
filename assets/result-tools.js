@@ -376,7 +376,7 @@
   function resultText() {
     var clone = box.cloneNode(true);
     var t = clone.querySelector('.result-tools'); if (t) t.remove();
-    clone.querySelectorAll('button, .btn, .btn-row').forEach(function (el) { el.remove(); });
+    clone.querySelectorAll('button, .btn, .btn-row, .no-print').forEach(function (el) { el.remove(); });
     // 표는 셀 사이를 탭으로 구분
     clone.querySelectorAll('tr').forEach(function (tr) {
       var cells = [].map.call(tr.querySelectorAll('th,td'), function (c) { return c.textContent.trim(); });
@@ -438,7 +438,7 @@
     var btn = host.querySelector('[data-copy]'), state = host.querySelector('.copy-state');
     host.querySelector('[data-print]').addEventListener('click', printResult);
     host.querySelector('[data-consult]').addEventListener('click', toConsult);
-    host.querySelector('a.kakao').addEventListener('click', function () { consultPing(page, 'kakao'); });
+    [].forEach.call(host.querySelectorAll('a.kakao'), function (a) { a.addEventListener('click', function () { consultPing(page, 'kakao'); }); });
     [].forEach.call(box.querySelectorAll('a[href^="contact.html"]'), function (a) { a.addEventListener('click', function () { consultPing(page, 'click'); }); });
     var sb = host.querySelector('[data-share]');
     if (sb) sb.addEventListener('click', function () {

@@ -98,11 +98,22 @@ img { max-width: 100%; }
 .result-tools .kakao-add { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 .result-tools .kakao-add a { font-weight: 700; }
 .print-head, .print-foot { display: none; }
+/* 외부감사 판정 결과: 할 일·기한·검토 요청 (audit-check.js, 2026-12-27) */
+.todo { background: var(--warn-bg); border-radius: 8px; padding: 14px 16px; margin: 4px 0 18px; }
+.todo b { display: block; font-size: 17px; }
+.steps td { vertical-align: top; }
+.steps td:first-child { width: 40%; }
+.steps .hint { display: block; }
+.review { background: var(--info-bg); border-radius: 8px; padding: 16px; margin-top: 18px; }
+.review h3 { margin: 0 0 6px; }
+.review p { margin: 0; }
+.review pre { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font: inherit; font-size: 15px; background: var(--card); border-radius: 6px; padding: 12px 14px; margin: 12px 0; }
 @media print {
-  body.print-result * { visibility: hidden; }
+  body.print-result > :not(main), body.print-result main > :not(:has(#result)):not(#result), body.print-result :has(> #result) > :not(#result) { display: none; } /* 숨긴 내용 때문에 빈 쪽이 붙지 않게 */ body.print-result * { visibility: hidden; }
   body.print-result #result, body.print-result #result * { visibility: visible; }
   body.print-result #result { position: absolute; left: 0; top: 0; width: 100%; border: 0; box-shadow: none; }
-  body.print-result #result .result-tools { display: none; }
+  body.print-result #result .result-tools, body.print-result #result .no-print { display: none; }
+  body.print-result #result tr, body.print-result #result .todo { break-inside: avoid; }
   body.print-result .print-head, body.print-result .print-foot { display: block; }
   .print-title { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
   .print-meta { font-size: 12px; margin: 0 0 14px; }
