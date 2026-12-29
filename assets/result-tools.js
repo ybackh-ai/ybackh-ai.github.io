@@ -235,7 +235,7 @@
     'qualified-reorg': [['oNgPfkCLArQ', '적격합병 요건']],
     'audit-fee': [['fBPjumbp4b0', '외부감사 보수는 어떻게 정해질까']],
     'exec-retirement': [['JHSpRbSZC40', '임원 퇴직금 한도 2026'], ['B5l_Yx04tSY', '임원 퇴직금 5억, 비용 인정은?']],
-    'capital-gift': [['bdhBZt-PVVc', '불공정 증자·감자 증여세']],
+    'capital-gift': [['CBKYsc7BOUw', '불공정 증자·감자 증여세']],
     'sincere-filing': [['Fce_3V3qO4A', '성실신고확인 대상 2026']],
     'break-even': [['sUUiRJ0AvqM', '런웨이·번레이트 (창업자 재무 과외)']],
     'working-capital': [['1vgwYsAivQ4', '재고자산 회전일수 읽기 (공시 해설)']],
