@@ -23,7 +23,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f4e9c%27/%3E%3Cpath d=%27M9 16.5l5 5 9-11%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
     <!-- jsonld:start -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"배당가능이익·자기주식 취득 한도","url":"https://cpatool.co.kr/distributable-profit.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"상법 제462조 배당가능이익, 제458조 이익준비금 적립을 반영한 최대 현금배당액, 제341조 자기주식 취득가액 한도를 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"회계사가 만든 회계·세무 계산기","url":"https://cpatool.co.kr/","description":"공인회계사가 운영하는 무료 회계·세무 계산기"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"회계 도구","item":"https://cpatool.co.kr/"},{"@type":"ListItem","position":2,"name":"배당가능이익·자기주식 취득 한도","item":"https://cpatool.co.kr/distributable-profit.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"자본잠식 회사도 자사주를 살 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"배당가능이익이 없으면 배당가능이익 범위의 자기주식 취득을 할 수 없습니다."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"배당가능이익·자기주식 취득 한도","url":"https://cpatool.co.kr/distributable-profit.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"상법 제462조 배당가능이익, 제458조 이익준비금 적립을 반영한 최대 현금배당액, 제341조 자기주식 취득가액 한도를 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"회계사가 만든 회계·세무 계산기","url":"https://cpatool.co.kr/","description":"공인회계사가 운영하는 무료 회계·세무 계산기"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"회계 도구","item":"https://cpatool.co.kr/"},{"@type":"ListItem","position":2,"name":"배당가능이익·자기주식 취득 한도","item":"https://cpatool.co.kr/distributable-profit.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"자본잠식 회사도 자사주를 살 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"배당가능이익이 없으면 배당가능이익 범위의 자기주식 취득을 할 수 없습니다."}},{"@type":"Question","name":"당기순이익이 났는데도 배당을 못 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"그럴 수 있습니다. 한도는 순이익이 아니라 순자산에서 계산합니다. 과거 결손이 커서 순자산이 자본금과 준비금 합계보다 적으면 올해 이익이 났더라도 이익배당을 할 수 없습니다(「상법」 제462조제1항)."}},{"@type":"Question","name":"이익준비금은 언제까지 쌓아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"자본금의 2분의 1이 될 때까지 매 결산기 이익배당액의 10분의 1 이상을 적립합니다(「상법」 제458조). 이미 절반을 채웠다면 추가 적립 없이 배당가능이익 전부가 현금배당 한도가 됩니다."}},{"@type":"Question","name":"주주가 배당금을 찾아가지 않으면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"배당금 지급청구권은 5년간 행사하지 않으면 소멸시효가 완성됩니다(「상법」 제464조의2제2항). 그 전까지는 미지급배당금으로 남겨 둡니다."}}]}]}</script>
   <!-- jsonld:end -->
 </head>
 <body data-tool="distributable-profit">
@@ -44,7 +44,7 @@
       <h1>배당가능이익·자기주식 취득 한도</h1>
       <p>재무상태표의 순자산·자본금·준비금으로 배당할 수 있는 금액과 자기주식을 살 수 있는 한도를 계산합니다.</p>
     </div>
-    <p class="basis-date">법령·기준 확인일 2026년 11월 9일 (법제처 현행 법령 기준). 개정이 반영되면 이 날짜를 갱신합니다.</p>
+    <p class="basis-date">법령·기준 확인일 2026년 12월 29일 (법제처 현행 법령 기준). 개정이 반영되면 이 날짜를 갱신합니다.</p>
 
     <section>
       <form id="tool-form" novalidate><noscript><p>이 계산기는 자바스크립트가 필요합니다.</p></noscript></form>
@@ -55,8 +55,29 @@
       <h2 id="guide-h">배당가능이익과 자기주식 한도</h2>
       <p>배당가능이익은 재무상태표 순자산에서 자본금, 자본준비금·이익준비금, 이번 결산기에 적립할 이익준비금, 미실현이익을 뺀 금액입니다(「상법」 제462조제1항). 현금배당을 하면 자본금의 1/2이 될 때까지 배당액의 1/10 이상을 이익준비금으로 적립합니다(제458조).</p>
       <p>자기주식은 직전 결산기 순자산에서 같은 금액들을 뺀 범위에서만 취득할 수 있습니다(제341조제1항).</p>
+      <h3>계산 예시: 순자산 100억원, 자본금 20억원</h3>
+      <p>순자산액 10,000백만원, 자본금 2,000백만원, 자본준비금 1,000백만원, 이익준비금 500백만원, 미실현이익 300백만원을 넣으면 결과는 다음과 같습니다(백만원).</p>
+      <div class="table-scroll"><table><thead><tr><th>항목</th><th>금액</th><th>계산</th></tr></thead><tbody><tr><td>배당가능이익(이번 적립분 제외)</td><td>6,200</td><td>10,000 − 2,000 − 1,000 − 500 − 300</td></tr><tr><td>이익준비금 추가 적립 여지</td><td>500</td><td>자본금의 절반 1,000 − 적립된 500</td></tr><tr><td>최대 현금배당</td><td>5,700</td><td>6,200 − 이번에 적립할 500</td></tr><tr><td>자기주식 취득 한도</td><td>6,200</td><td>배당가능이익과 같은 금액</td></tr></tbody></table></div>
+      <p>적립할 이익준비금이 배당액에 따라 달라지는 회사도 있습니다. 순자산 3,000백만원, 자본금 1,000백만원, 자본준비금 200백만원, 이익준비금 100백만원이면 배당가능이익은 1,700백만원, 최대 현금배당은 1,545.45백만원입니다. 배당액의 10분의 1인 154.55백만원을 함께 쌓아야 하므로 1,700을 1.1로 나눈 금액이 한도가 됩니다.</p>
+      <h3>이익잉여금이 있는데 왜 다 배당할 수 없나요</h3>
+      <p>한도를 이익잉여금이 아니라 순자산에서 계산하기 때문입니다. 자본조정이나 기타포괄손익 때문에 순자산이 줄어 있으면 이익잉여금보다 한도가 작아질 수 있습니다. 미실현이익은 회계기준에 따른 자산·부채 평가로 늘어난 순자산이고, 원칙적으로 미실현손실과 상계하지 않은 금액입니다(「상법 시행령」 제19조제1항). 평가이익 5억원과 평가손실 3억원이 있으면 2억원이 아니라 5억원을 빼는 것이 원칙입니다. 위험회피 목적으로 연계한 파생상품 거래 등은 상계할 수 있습니다(같은 조 제2항).</p>
+      <h3>배당 결의부터 지급까지, 분개는 어떻게 하나요</h3>
+      <p>이익배당은 주주총회 결의로 정합니다. 정관에 따라 이사회가 재무제표를 승인하는 회사는 이사회 결의로 정합니다(제462조제2항). 배당금은 결의한 날부터 1개월 안에 지급해야 하고, 결의할 때 지급 시기를 따로 정했다면 그에 따릅니다(제464조의2제1항). 위 예시 회사가 10억원을 현금배당하면 분개는 다음과 같습니다.</p>
+      <ul><li><b>결의일</b>: (차) 이익잉여금 11억원 / (대) 미지급배당금 10억원 · 이익준비금 1억원</li><li><b>지급일</b>: (차) 미지급배당금 10억원 / (대) 현금 · 예수금(원천징수한 세금)</li></ul>
+      <p>원천징수할 세금은 <a href="withholding.html">원천징수 세액 계산기</a>에서, 결산일 뒤에 결의한 배당을 언제 부채로 잡는지는 <a href="kifrs-dividend.html">배당 회계처리 해설</a>에서 볼 수 있습니다.</p>
+      <h3>중간배당과 주식배당은 한도가 다릅니다</h3>
+      <ul><li><b>중간배당</b>: 연 1회 결산하는 회사가 정관에 정한 경우 영업연도 중 1회, 이사회 결의로 할 수 있습니다. 한도는 직전 결산기 순자산에서 자본금, 준비금, 직전 정기총회에서 배당하기로 정한 금액, 중간배당에 따라 적립할 이익준비금을 뺀 금액입니다(제462조의3제1항·제2항). 이미 결의한 정기배당을 빼지 않으면 한도를 크게 잡게 됩니다.</li><li><b>주식배당</b>: 이익배당 총액의 2분의 1을 넘지 못합니다(제462조의2제1항). 이익준비금은 적립하지 않아도 됩니다(제458조 단서).</li></ul>
+      <p>두 한도는 이 계산기에 반영되어 있지 않으니 따로 확인해 주세요.</p>
+      <h3>한도를 넘겨 배당하면 어떻게 되나요</h3>
+      <p>회사채권자가 배당한 이익을 회사에 돌려주라고 청구할 수 있습니다(제462조제3항). 법령이나 정관을 위반한 이익배당은 이사 등에 대한 형사처벌 대상이기도 합니다(제625조제3호, 5년 이하의 징역 또는 1천500만원 이하의 벌금). 중간배당은 결산기에 순자산이 부족해지면 이사가 그 차액을 배상할 책임을 질 수 있습니다(제462조의3제4항).</p>
+      <h3>자기주식은 사고 나서 1년 안에 소각해야 합니다</h3>
+      <p>2026년 3월 6일 시행된 개정 「상법」은 회사가 자기주식을 취득하면 취득한 날부터 1년 이내에 소각하도록 했습니다(제341조의4제1항). 임직원 보상, 우리사주제도, 주주에게 균등한 조건으로 처분하는 경우 등 정해진 사유가 있으면 자기주식보유처분계획을 주주총회에서 승인받아 보유하거나 처분할 수 있습니다. 이 계획은 매년 승인받아야 합니다(같은 조 제2항·제3항).</p>
+      <p>시행 전에 직접 취득해 갖고 있던 자기주식도 대상입니다. 원칙적으로 시행일부터 6개월이 지난 날부터 1년 이내에 소각해야 하고, 질권이 설정된 주식 등은 기산일이 다릅니다(부칙 제2조제1항). 신탁으로 취득한 주식은 회사가 돌려받은 날부터 셉니다. 비상장회사도 가지급금 정리나 퇴사한 주주의 지분 정리로 산 자기주식이 남아 있다면 취득일과 보유 사유를 먼저 확인해 보시길 권합니다.</p>
       <h3>자주 묻는 질문</h3>
       <details><summary>자본잠식 회사도 자사주를 살 수 있나요?</summary><p>배당가능이익이 없으면 배당가능이익 범위의 자기주식 취득을 할 수 없습니다.</p></details>
+      <details><summary>당기순이익이 났는데도 배당을 못 할 수 있나요?</summary><p>그럴 수 있습니다. 한도는 순이익이 아니라 순자산에서 계산합니다. 과거 결손이 커서 순자산이 자본금과 준비금 합계보다 적으면 올해 이익이 났더라도 이익배당을 할 수 없습니다(「상법」 제462조제1항).</p></details>
+      <details><summary>이익준비금은 언제까지 쌓아야 하나요?</summary><p>자본금의 2분의 1이 될 때까지 매 결산기 이익배당액의 10분의 1 이상을 적립합니다(「상법」 제458조). 이미 절반을 채웠다면 추가 적립 없이 배당가능이익 전부가 현금배당 한도가 됩니다.</p></details>
+      <details><summary>주주가 배당금을 찾아가지 않으면 어떻게 되나요?</summary><p>배당금 지급청구권은 5년간 행사하지 않으면 소멸시효가 완성됩니다(「상법」 제464조의2제2항). 그 전까지는 미지급배당금으로 남겨 둡니다.</p></details>
       <p class="hint">근거 조문과 확인일은 <a href="basis.html">기준일·변경 이력</a>에서, 실제 사례 검토는 <a href="contact.html">상담 신청</a>으로 문의하실 수 있습니다.</p>
     </section>
     <!-- guide:end -->
