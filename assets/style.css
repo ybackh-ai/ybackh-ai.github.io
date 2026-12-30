@@ -402,3 +402,7 @@ body[data-tone] .page-title h1,body[data-tone] .page-title p{color:inherit}
 .page-group{display:inline-block;margin:0 0 6px;font-size:14px;font-weight:700;color:inherit;text-decoration:none}
 .page-group:hover{text-decoration:underline}
 @media (max-width:760px){body[data-tone] .page-title{padding:18px 16px 14px;margin-top:16px}}
+
+/* 홈 화면에 추가 버튼 (nav.js, 휴대폰에서만) */
+.a2hs { margin: 14px 0 0; }
+.a2hs .btn-ghost { border-radius: 8px; cursor: pointer; font-family: inherit; min-height: 44px; }

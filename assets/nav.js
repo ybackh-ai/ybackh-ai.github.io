@@ -143,3 +143,33 @@
     })
     .catch(function () {});
 })();
+
+// 휴대폰 "홈 화면에 추가" (2026-12-30 운영자 요청). 첫 화면은 분야 타일 아래, 다른 페이지는 푸터에 버튼을 둔다.
+// 페이지마다 HTML을 고치지 않고 manifest·아이콘 링크도 여기서 넣는다. 저장하거나 보내는 정보는 없다.
+(function () {
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua);
+  if (!ios && !/Android/.test(ua)) return;
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) return; // 이미 홈 화면에서 연 경우
+  if (!document.querySelector('link[rel="manifest"]')) {
+    document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">');
+  }
+  var tiles = document.querySelector('.cat-grid');
+  var foot = document.querySelector('.site-footer .wrap');
+  if (!tiles && !foot) return;
+  var box = document.createElement('div');
+  box.className = 'a2hs';
+  box.innerHTML = '<button type="button" class="btn-ghost">홈 화면에 추가</button><p class="hint" role="status"></p>';
+  if (tiles) tiles.insertAdjacentElement('afterend', box); else foot.appendChild(box);
+  var msg = box.querySelector('p');
+  var prompt = null; // 크롬 계열이 주는 설치 창. 한 번만 띄울 수 있다.
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; });
+  window.addEventListener('appinstalled', function () { box.hidden = true; });
+  box.querySelector('button').addEventListener('click', function () {
+    if (prompt) { prompt.prompt(); prompt = null; return; }
+    msg.textContent = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV/.test(ua)
+      ? '이 앱 안에서는 추가되지 않을 수 있습니다. 메뉴에서 "다른 브라우저로 열기"를 누른 뒤 다시 시도해 주세요.'
+      : ios ? '공유 버튼(네모에 위쪽 화살표)을 누르고 "홈 화면에 추가"를 고르면 됩니다.'
+        : '브라우저 메뉴에서 "홈 화면에 추가"나 "앱 설치"를 고르면 됩니다.';
+  });
+})();
