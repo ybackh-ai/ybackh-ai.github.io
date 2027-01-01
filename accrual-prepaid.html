@@ -23,7 +23,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f4e9c%27/%3E%3Cpath d=%27M9 16.5l5 5 9-11%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
   <!-- jsonld:start -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"선급비용·미지급비용 기간 배분 계산기","url":"https://cpatool.co.kr/accrual-prepaid.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"보험료·임차료처럼 미리 낸 비용(선급비용)과 이자처럼 나중에 낼 비용(미지급비용)을 결산일 기준 월할·일할로 나눠 당기 비용과 잔액을 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"회계사가 만든 회계·세무 계산기","url":"https://cpatool.co.kr/","description":"공인회계사가 운영하는 무료 회계·세무 계산기"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"회계 도구","item":"https://cpatool.co.kr/"},{"@type":"ListItem","position":2,"name":"선급비용·미지급비용 기간 배분 계산기","item":"https://cpatool.co.kr/accrual-prepaid.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"세법에서도 같은 방식으로 나누나요?","acceptedAnswer":{"@type":"Answer","text":"법인세법도 발생주의를 원칙으로 하지만 항목에 따라 손금 귀속 시기 규정이 따로 있을 수 있습니다. 금액이 크면 세무조정 여부를 확인하세요."}},{"@type":"Question","name":"금액이 작아도 나눠야 하나요?","acceptedAnswer":{"@type":"Answer","text":"중요하지 않은 금액은 회사 정책에 따라 지급 시 비용으로 처리하기도 합니다. 다만 매년 같은 기준을 적용해야 합니다."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"선급비용·미지급비용 기간 배분 계산기","url":"https://cpatool.co.kr/accrual-prepaid.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"보험료·임차료처럼 미리 낸 비용(선급비용)과 이자처럼 나중에 낼 비용(미지급비용)을 결산일 기준 월할·일할로 나눠 당기 비용과 잔액을 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"회계사가 만든 회계·세무 계산기","url":"https://cpatool.co.kr/","description":"공인회계사가 운영하는 무료 회계·세무 계산기"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"회계 도구","item":"https://cpatool.co.kr/"},{"@type":"ListItem","position":2,"name":"선급비용·미지급비용 기간 배분 계산기","item":"https://cpatool.co.kr/accrual-prepaid.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"세법에서도 같은 방식으로 나누나요?","acceptedAnswer":{"@type":"Answer","text":"법인세법도 발생주의를 원칙으로 하지만 항목에 따라 손금 귀속 시기 규정이 따로 있을 수 있습니다. 금액이 크면 세무조정 여부를 확인하세요."}},{"@type":"Question","name":"금액이 작아도 나눠야 하나요?","acceptedAnswer":{"@type":"Answer","text":"중요하지 않은 금액은 회사 정책에 따라 지급 시 비용으로 처리하기도 합니다. 다만 매년 같은 기준을 적용해야 합니다."}},{"@type":"Question","name":"선급비용과 선급금은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"선급비용은 보험료나 임차료처럼 기간이 지나면서 비용이 되는 금액이고, 선급금은 상품이나 원재료 등을 받기 전에 미리 준 돈입니다. 선급금은 기간이 아니라 물건이나 용역을 받을 때 정리하므로 이 계산기로 나누지 않습니다."}},{"@type":"Question","name":"미지급비용과 미지급금은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"실무에서는 이자나 급여처럼 기간에 따라 쌓였지만 아직 지급일이 오지 않은 금액을 미지급비용으로, 비품 구입대금처럼 이미 받은 것에 대해 줄 금액이 확정된 채무를 미지급금으로 구분합니다. 회사 계정과목 기준이 있으면 매년 같게 적용하면 됩니다."}}]}]}</script>
   <!-- jsonld:end -->
 </head>
 <body data-tool="accrual-prepaid">
@@ -44,7 +44,7 @@
       <h1>선급비용·미지급비용 기간 배분 계산기</h1>
       <p>1년치 보험료를 한 번에 냈거나 이자를 만기에 낸다면 결산 때 기간에 맞게 나눠야 합니다. 금액과 계약 기간, 결산일을 넣으면 당기 비용과 선급·미지급 잔액을 계산합니다.</p>
     </div>
-    <p class="basis-date">기준서 원문 확인일 2026년 11월 19일(한국회계기준원 회계기준열람서비스). 근거: 일반 산식(월할·일할). 법령·기준서의 숫자 기준은 없습니다.</p>
+    <p class="basis-date">법령·기준서 원문 확인일 2027년 1월 1일(법제처 현행 법령, 한국회계기준원 회계기준열람서비스). 근거: 일반 산식(월할·일할). 나누는 방법에 대한 법령·기준서의 숫자 기준은 없습니다.</p>
 
     <section>
       <form id="tool-form" novalidate><noscript><p>이 계산기는 자바스크립트가 필요합니다.</p></noscript></form>
@@ -55,9 +55,34 @@
       <h2 id="guide-h">발생주의 기간 배분</h2>
       <p>비용은 돈을 낸 때가 아니라 그 비용이 속한 기간에 인식합니다. 미리 낸 금액 중 결산일 뒤 기간 몫은 선급비용(자산)으로, 아직 내지 않았지만 결산일까지 발생한 몫은 미지급비용(부채)으로 잡습니다.</p>
       <p>월할은 시작한 달과 결산일이 속한 달을 한 달로 세고, 일할은 실제 일수로 나눕니다. 회사가 정한 방법을 매년 같게 쓰는 것이 좋습니다.</p>
+      <h3>선급비용은 왜 자산인가요</h3>
+      <p>돈은 이미 냈지만 서비스를 받을 기간이 남아 있기 때문입니다. 남은 기간의 보험 보장이나 사무실 사용은 앞으로 받을 혜택이므로 결산일에는 자산으로 두고, 기간이 지나면 비용으로 바꿉니다. 반대로 미지급비용은 이미 혜택을 받았는데 아직 돈을 내지 않은 몫이라 부채입니다. K-IFRS도 현금흐름 정보를 빼고는 발생기준으로 재무제표를 작성하도록 합니다(제1001호 문단 27).</p>
+      <h3>보험료 1,200만원을 미리 냈다면</h3>
+      <p>2026년 4월 1일부터 2027년 3월 31일까지의 1년치 보험료 1,200만원을 한 번에 냈고 12월 말에 결산하는 경우입니다.</p>
+      <div class="table-scroll"><table><thead><tr><th>방법</th><th>경과 기간</th><th>당기 비용</th><th>선급비용</th></tr></thead><tbody><tr><td>월할</td><td>9/12개월</td><td>9,000,000원</td><td>3,000,000원</td></tr><tr><td>일할</td><td>275/365일</td><td>9,041,096원</td><td>2,958,904원</td></tr></tbody></table></div>
+      <p>월할 기준 분개는 낼 때 어떻게 적었는지에 따라 달라집니다.</p>
+      <ul><li><b>낼 때 전액 보험료로 적은 경우</b>: 결산일에 (차) 선급비용 3,000,000 / (대) 보험료 3,000,000</li><li><b>낼 때 전액 선급비용으로 적은 경우</b>: 결산일에 (차) 보험료 9,000,000 / (대) 선급비용 9,000,000</li><li><b>다음 해</b>: 두 경우 모두 (차) 보험료 3,000,000 / (대) 선급비용 3,000,000</li></ul>
+      <p>어느 쪽이든 결산 뒤 잔액은 같습니다. 다음 해 분개를 빠뜨리면 기간이 끝난 선급비용이 장부에 계속 남으니 계약별 명세를 만들어 두시길 권합니다.</p>
+      <h3>이자를 만기에 한꺼번에 낸다면</h3>
+      <p>2026년 10월 1일에 빌리고 2027년 9월 30일에 1년치 이자 3,000만원을 내는 경우입니다. 12월 말까지 92일이 지났으므로 일할로 7,561,644원, 월할로는 3개월분 7,500,000원이 미지급비용입니다.</p>
+      <ul><li><b>결산일</b>: (차) 이자비용 7,561,644 / (대) 미지급비용 7,561,644</li><li><b>이자 지급일</b>: (차) 미지급비용 7,561,644 · 이자비용 22,438,356 / (대) 현금 등 30,000,000</li></ul>
+      <p>원천징수할 세금이 있으면 지급일의 대변을 현금과 예수금으로 나눕니다.</p>
+      <h3>계약 기간이 1년을 넘으면</h3>
+      <p>결산일부터 1년 안에 비용이 될 몫과 그 뒤의 몫을 나눠 표시합니다. 일반기업회계기준은 선급비용을 당좌자산의 예로, 장기선급비용을 기타비유동자산의 예로 듭니다(문단 2.20·실2.25·실2.41). 2026년 7월 1일부터 3년치 보험료 360만원을 냈다면 2026년 말에는 이렇게 됩니다.</p>
+      <div class="table-scroll"><table><thead><tr><th>구분</th><th>기간</th><th>금액</th></tr></thead><tbody><tr><td>당기 비용</td><td>6개월</td><td>600,000원</td></tr><tr><td>선급비용(유동)</td><td>12개월</td><td>1,200,000원</td></tr><tr><td>장기선급비용(비유동)</td><td>18개월</td><td>1,800,000원</td></tr></tbody></table></div>
+      <p>이 계산기는 선급비용 잔액을 합계 3,000,000원으로 보여 줍니다. 유동과 비유동은 위처럼 따로 나눠 주세요.</p>
+      <p><b>둘째 해부터는 한 가지를 더 빼야 합니다.</b> 계산기의 당기 비용은 계약 시작일부터 결산일까지의 누적 금액입니다. 같은 계약을 2027년 말로 계산하면 1,800,000원이 나오는데, 2026년에 이미 비용으로 잡은 600,000원을 뺀 1,200,000원이 2027년 비용입니다. 잔액은 그대로 쓰면 됩니다.</p>
+      <h3>월 중간에 시작한 계약은 일할이 안전합니다</h3>
+      <p>월할은 시작한 달과 끝나는 달을 모두 한 달로 셉니다. 4월 20일부터 다음 해 4월 19일까지인 1년 계약은 13개월로 세게 되어, 1,200만원의 당기 비용이 월할로는 8,307,692원, 일할로는 8,416,438원입니다. 매월 1일에 시작하지 않는 계약은 일할을 고르는 편이 실제 기간에 가깝습니다.</p>
+      <h3>세무조정은 언제 필요한가요</h3>
+      <p>법인세는 손금이 확정된 날이 속하는 사업연도에 반영하는 것이 원칙입니다(「법인세법」 제40조제1항). 다만 자주 나오는 항목은 시행령에 따로 정해져 있습니다.</p>
+      <ul><li><b>미지급이자</b>: 결산을 확정할 때 이미 지난 기간의 이자를 비용으로 잡았다면 그 사업연도의 손금으로 인정합니다. 차입일부터 이자지급일이 1년을 넘는 특수관계인과의 거래는 제외합니다(같은 법 시행령 제70조제1항제2호).</li><li><b>미수이자</b>: 이미 지난 기간의 이자를 수익으로 잡아도, 원천징수되는 이자라면 그 사업연도의 익금으로 보지 않습니다(같은 항 제1호). 예금 미수이자를 세무조정에서 빼는 이유입니다. 금융·보험업은 규정이 다릅니다.</li><li><b>임차료</b>: 지난 기간의 임차료를 비용으로 잡았거나 지급기간이 1년을 넘으면 지난 기간에 해당하는 금액을 손금으로 봅니다(제71조제1항).</li></ul>
+      <p>대표이사나 계열사에서 빌린 돈의 이자를 몇 년 뒤 한꺼번에 주기로 했다면 첫 번째 항목의 예외에 걸릴 수 있습니다. 결산 전에 계약서의 이자지급일을 확인해 주세요.</p>
       <h3>자주 묻는 질문</h3>
       <details><summary>세법에서도 같은 방식으로 나누나요?</summary><p>법인세법도 발생주의를 원칙으로 하지만 항목에 따라 손금 귀속 시기 규정이 따로 있을 수 있습니다. 금액이 크면 세무조정 여부를 확인하세요.</p></details>
       <details><summary>금액이 작아도 나눠야 하나요?</summary><p>중요하지 않은 금액은 회사 정책에 따라 지급 시 비용으로 처리하기도 합니다. 다만 매년 같은 기준을 적용해야 합니다.</p></details>
+      <details><summary>선급비용과 선급금은 무엇이 다른가요?</summary><p>선급비용은 보험료나 임차료처럼 기간이 지나면서 비용이 되는 금액이고, 선급금은 상품이나 원재료 등을 받기 전에 미리 준 돈입니다. 선급금은 기간이 아니라 물건이나 용역을 받을 때 정리하므로 이 계산기로 나누지 않습니다.</p></details>
+      <details><summary>미지급비용과 미지급금은 무엇이 다른가요?</summary><p>실무에서는 이자나 급여처럼 기간에 따라 쌓였지만 아직 지급일이 오지 않은 금액을 미지급비용으로, 비품 구입대금처럼 이미 받은 것에 대해 줄 금액이 확정된 채무를 미지급금으로 구분합니다. 회사 계정과목 기준이 있으면 매년 같게 적용하면 됩니다.</p></details>
       <p class="hint">함께 보면 좋은 도구는 <a href="loan-interest.html">가지급금 인정이자</a>, <a href="closing-checklist.html">12월 결산 체크리스트</a>, 실제 회사 숫자 검토는 <a href="contact.html">상담 신청</a>으로 문의하실 수 있습니다.</p>
     </section>
     <!-- guide:end -->
