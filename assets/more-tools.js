@@ -1143,7 +1143,7 @@
         { type: 'number', id: 'sales', label: '매출 (일반: 공급가액 / 간이: 부가세 포함 공급대가)', unit: '만원', placeholder: '예: 10000' },
         { type: 'number', id: 'purchases', label: '매입 (일반: 공제 가능한 공급가액 / 간이: 세금계산서 등 받은 공급대가)', unit: '만원', placeholder: '예: 6000' }] },
       { type: 'number', id: 'cardSales', label: '신용카드·현금영수증 발행금액 (선택)', unit: '만원', hint: '개인 소매·음식점 등만 공제. 법인은 비움' },
-      { type: 'select', id: 'year', label: '공급 연도 (카드 발행 세액공제율)', options: (new Date(Date.now() + 9 * 3600000).getUTCFullYear() >= 2027 ? [['2027', '2027년 (1%, 연 500만원 한도)'], ['2026', '2026년 (1.3%, 연 1천만원 한도)']] : [['2026', '2026년 (1.3%, 연 1천만원 한도)'], ['2027', '2027년 (1%, 연 500만원 한도)']]) },
+      { type: 'select', id: 'year', label: '공급 연도 (카드 발행 세액공제율)', options: (new Date(Date.now() + 9 * 3600000).getUTCFullYear() >= 2027 ? [['2027', '2027년 (1.3%, 연 1천만원 한도)'], ['2026', '2026년 (1.3%, 연 1천만원 한도)'], ['2028', '2028년 (1%, 연 500만원 한도)']] : [['2026', '2026년 (1.3%, 연 1천만원 한도)'], ['2027', '2027년 (1%, 연 500만원 한도)']]) },
       { type: 'number', id: 'prevYearSupply', label: '직전 연도 공급대가 합계 (선택: 간이과세 가능 여부 확인)', unit: '만원', placeholder: '예: 9000' }
     ]; },
     run: function (v) {
@@ -1383,7 +1383,7 @@
       if (r.status === 'EXEMPT') return { r: r, cls: 'not-target', title: '1세대 1주택 비과세로 양도세가 없습니다', sub: '양도가액 12억원 이하 · 보유(거주) 요건 충족', body: '', topic: 'tax', label: '양도세 상담 신청' };
       if (r.status === 'NONE') return { r: r, cls: 'not-target', title: '양도차익이 없습니다', sub: '', body: '', topic: 'tax', label: '양도세 상담 신청' };
       var body = table([['비과세 요건', r.exemptRequirement ? '충족 (12억원 초과분만 과세)' : '충족 안 함'], r.heavyAdd ? ['다주택 중과', '기본세율 + ' + r.heavyAdd + '%p, 장기보유특별공제 없음'] : null, ['과세 대상 양도차익', won(r.taxableGain)], ['장기보유특별공제율', r.ltcgRate + '%'], ['과세표준', won(r.taxBase)], ['양도소득세', won(r.tax)], ['지방소득세', won(r.localTax)], ['합계', won(r.total), true]]);
-      return { r: r, cls: 'target', title: '양도세 약 ' + won(r.total) + '(지방세 포함)', sub: r.heavyAdd ? '조정대상지역 다주택 중과 (2026년 5월 10일 이후 양도)' : r.exemptRequirement ? '고가주택 12억원 초과분 과세' : '1세대 1주택 비과세 대상 아님', body: body, topic: 'tax', label: '양도세 상담 신청' };
+      return { r: r, cls: 'target', title: '양도세 약 ' + won(r.total) + '(지방세 포함)', sub: r.heavyAdd ? '조정대상지역 다주택 중과 (2027년 양도는 아래 안내 확인)' : r.exemptRequirement ? '고가주택 12억원 초과분 과세' : '1세대 1주택 비과세 대상 아님', body: body, topic: 'tax', label: '양도세 상담 신청' };
     }
   });
 
@@ -1450,6 +1450,7 @@
 
   E.register('unemployment-benefit', {
     fields: [
+      { type: 'select', id: 'year', label: '이직한 해 (퇴직일 기준, 상한·하한이 다름)', options: [['2027', '2027년 (하루 최대 70,568원)'], ['2026', '2026년 (하루 최대 68,100원)']] },
       { type: 'two', items: [
         { type: 'number', id: 'wage3', label: '퇴직 전 3개월 임금 총액 (세전)', unit: '만원', placeholder: '예: 900', hint: '상여·연차수당은 3개월분 비례로 포함' },
         { type: 'number', id: 'days3', label: '그 3개월의 총일수', unit: '일', placeholder: '92' }] },
@@ -1966,7 +1967,7 @@
       var r = L2().maternityLeave(Object.assign({ year: KST_YEAR }, v));
       if (r.status === 'INVALID') return { r: r };
       var body = table([['휴가 일수', r.leaveDays + '일 (유급 ' + r.paidDays + '일)'], ['고용보험 지급 일수', r.insuranceDays + '일'], ['고용보험 출산전후휴가 급여', won(r.insurance), true], ['회사가 줄 금액', won(r.employer), true], ['근로자가 받는 합계', won(r.total)]]);
-      return { r: r, cls: 'target', title: '고용보험 ' + won(r.insurance) + ' + 회사 ' + won(r.employer), sub: (r.priority ? '우선지원 대상기업' : '대규모기업') + ' · ' + r.leaveDays + '일 · 2026년 상한액 기준', body: body, topic: 'tax', label: '노무·급여 상담 신청' };
+      return { r: r, cls: 'target', title: '고용보험 ' + won(r.insurance) + ' + 회사 ' + won(r.employer), sub: (r.priority ? '우선지원 대상기업' : '대규모기업') + ' · ' + r.leaveDays + '일 · 2026년 고시 상한액 기준', body: body, topic: 'tax', label: '노무·급여 상담 신청' };
     }
   });
 
@@ -2024,17 +2025,18 @@
 
   E.register('rent-credit', {
     fields: [
+      { type: 'select', id: 'year', label: '월세를 낸 해', options: [['2026', '2026년 (2027년 초 연말정산, 한도 1천만원)'], ['2027', '2027년 (한도 1,400만원)']] },
       { type: 'two', items: [
         { type: 'number', id: 'salary', label: '총급여 (연봉, 비과세 제외)', unit: '만원', placeholder: '예: 5000' },
         { type: 'number', id: 'income', label: '종합소득금액 (다른 소득이 있을 때만)', unit: '만원', hint: '근로소득만 있으면 비워 두세요' }] },
       { type: 'two', items: [
         { type: 'number', id: 'monthly', label: '월세 (한 달)', unit: '만원', placeholder: '예: 60' },
-        { type: 'number', id: 'months', label: '올해 낸 개월 수', unit: '개월', placeholder: '12' }] }
+        { type: 'number', id: 'months', label: '그해 낸 개월 수', unit: '개월', placeholder: '12' }] }
     ],
     run: function (v) {
       var r = CR().rentCredit(v);
       if (r.status === 'INVALID') return { r: r };
-      var body = table([['올해 낸 월세', won(r.paid)], ['공제 대상 (한도 1천만원)', won(r.base)], ['공제율', r.ratePct + '%'], ['월세 세액공제', won(r.credit), true], ['지방소득세 감소 (10%)', won(r.localTax)]]);
+      var body = table([['그해 낸 월세', won(r.paid)], ['공제 대상 (한도 ' + (r.cap > 1e7 ? '1,400만원' : '1천만원') + ')', won(r.base)], ['공제율', r.ratePct + '%'], ['월세 세액공제', won(r.credit), true], ['지방소득세 감소 (10%)', won(r.localTax)]]);
       return { r: r, cls: r.eligible ? 'target' : 'not-target', title: r.eligible ? '월세 세액공제 ' + won(r.credit) : '월세 세액공제 대상이 아닙니다', sub: r.eligible ? '공제율 ' + r.ratePct + '% · 지방소득세 포함 ' + won(r.credit + r.localTax) : '총급여 8천만원 이하(종합소득금액 7천만원 이하)만 받을 수 있습니다', body: body, topic: 'tax', label: '연말정산 상담 신청' };
     }
   });

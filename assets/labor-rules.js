@@ -10,7 +10,9 @@
   var MAN = 10000;
   // 최저임금 고시: 2026년 제2025-47호 10,320원, 2027년 제2026-60호 10,700원
   var MIN_WAGE = { 2026: 10320, 2027: 10700 };
-  var UB_CAP_BASE = 113500; // 고용보험법 시행령 제68조제1항 (2025-12-23 개정)
+  // 구직급여 기초일액 상한(고용보험법 시행령 제68조제1항): 2026년 이직 113,500원, 2027년 이직부터 이직일 당시 최저임금 × 8시간 × 1.374
+  // (대통령령 제37052호, 2026-12-31 공포, 부칙 제2조: 시행 전 이직자는 종전 규정. 2027-01-01 원문 확인)
+  function ubCapBase(year) { return year >= 2027 ? Math.round(MIN_WAGE[year] * 8 * 1.374 * 100) / 100 : 113500; }
   function blank(v) { return v === undefined || v === null || v === ''; }
   function fl(x) { return Math.floor(x + 1e-6); }
   function reader(errors) {
@@ -124,9 +126,10 @@
     var avg = fl(wage3 * MAN / days3);
     r.avgDaily = avg;
     // (2026-12-05) 이직 연도의 최저임금(input.year, 없으면 2026). 화면은 날짜에 따라 연도를 넘긴다.
-    r.minBase = Math.round(hours * MIN_WAGE[MIN_WAGE[Number(input.year)] ? Number(input.year) : 2026]);
+    var y = MIN_WAGE[Number(input.year)] ? Number(input.year) : 2026, cap = ubCapBase(y);
+    r.minBase = Math.round(hours * MIN_WAGE[y]);
     var b = avg;
-    if (b > UB_CAP_BASE) { b = UB_CAP_BASE; r.capped = true; }
+    if (b > cap) { b = cap; r.capped = true; }
     if (b < r.minBase) { b = r.minBase; r.floored = true; }
     r.baseDaily = b;
     r.minDaily = fl(r.minBase * 0.8);
@@ -139,10 +142,9 @@
     r.total = r.daily * r.days;
     r.status = 'OK';
     r.basis.push('「고용보험법」 제45조(기초일액 = 이직 전 평균임금, 최저기초일액 = 1일 소정근로시간 × 최저임금), 제46조(구직급여일액 = 기초일액 × 60%, 최저 = 최저기초일액 × 80%), 제50조(소정급여일수)');
-    r.basis.push('「고용보험법 시행령」 제68조제1항: 기초일액 상한 113,500원 → 구직급여일액 상한 68,100원');
+    r.basis.push('「고용보험법 시행령」 제68조제1항: ' + (y >= 2027 ? '기초일액 상한 = 이직일 당시 최저임금 × 8시간 × 1.374 = ' + cap.toLocaleString('ko-KR') + '원' : '2026년 이직자 기초일액 상한 113,500원') + ' → 구직급여일액 상한 ' + fl(cap * 0.6).toLocaleString('ko-KR') + '원 (2027-01-01 확인)');
     r.basis.push('「고용보험법」 별표 1(구직급여의 소정급여일수, 2019-08-27 개정), 제46조제2항(60% 금액이 최저구직급여일액보다 낮으면 최저구직급여일액) (2026-12-14 확인)');
-    var y = MIN_WAGE[Number(input.year)] ? Number(input.year) : 2026;
-    r.notes.push('이직일이 ' + y + '년이라고 보고 ' + y + '년 최저임금(' + MIN_WAGE[y].toLocaleString('ko-KR') + '원)으로 하한을 계산했습니다. 평균임금이 통상임금보다 적으면 통상임금이 기초일액이 됩니다(제45조제2항). 자발적 퇴사 등 수급자격 제한 사유, 가입기간 180일(이직 전 18개월 중) 요건은 따로 확인해야 합니다.');
+    r.notes.push('이직일이 ' + y + '년이라고 보고 ' + y + '년 최저임금(' + MIN_WAGE[y].toLocaleString('ko-KR') + '원)으로 상한과 하한을 계산했습니다. 평균임금이 통상임금보다 적으면 통상임금이 기초일액이 됩니다(제45조제2항). 자발적 퇴사 등 수급자격 제한 사유, 가입기간 180일(이직 전 18개월 중) 요건은 따로 확인해야 합니다.');
     return r;
   }
 

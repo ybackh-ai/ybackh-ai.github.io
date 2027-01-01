@@ -50,16 +50,16 @@
     if (type === 'simple' && !(input.industry in VAT_RATE)) r.errors.push('업종을 골라 주세요.');
     if (r.errors.length) { r.status = 'INVALID'; return r; }
     r.type = type;
-    // 부가가치세법 §46①3: 2026-12-31까지 1.3%·연 1천만원, 그 뒤 1%·연 500만원 (2026-11-26 현행 원문 확인, 연말 세법 개정으로 연장되면 고칠 것)
-    var y2027 = !blank(input.year) && Number(input.year) >= 2027;
-    r.cardRatePct = y2027 ? 1 : 1.3; r.cardCap = y2027 ? 5000000 : 10000000;
+    // 부가가치세법 §46①3: 2027-12-31까지 1.3%·연 1천만원, 그 뒤 1%·연 500만원 (법률 제22149호로 1년 연장, 2027-01-01 원문 확인)
+    var y2028 = !blank(input.year) && Number(input.year) >= 2028;
+    r.cardRatePct = y2028 ? 1 : 1.3; r.cardCap = y2028 ? 5000000 : 10000000;
     var cardCredit = Math.min(Math.floor(card * MAN * r.cardRatePct / 100), r.cardCap);
     if (type === 'general') {
       r.outputTax = Math.round(sales * MAN * 0.1); r.inputTax = Math.round(pur * MAN * 0.1);
       var t = r.outputTax - r.inputTax;
       r.cardCredit = t > 0 ? Math.min(cardCredit, t) : 0;
       r.payable = t > 0 ? t - r.cardCredit : t;
-      r.basis.push('「부가가치세법」 제37조(납부세액 = 매출세액 − 매입세액), 제46조(신용카드 등 발행세액공제: 2026년 12월 31일까지 1.3%·연 1천만원 한도, 2027년부터 1%·연 500만원 한도)');
+      r.basis.push('「부가가치세법」 제37조(납부세액 = 매출세액 − 매입세액), 제46조(신용카드 등 발행세액공제: 2027년 12월 31일까지 1.3%·연 1천만원 한도, 2028년부터 1%·연 500만원 한도)');
     } else {
       r.rate = VAT_RATE[input.industry]; r.rateLabel = VAT_RATE_LABEL[input.industry];
       r.grossTax = Math.floor(sales * MAN * r.rate / 100 * 0.1);
