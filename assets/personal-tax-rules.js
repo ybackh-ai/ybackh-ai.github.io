@@ -13,7 +13,7 @@
   // (2026-12-05) 보험료 추정은 biz-tax-rules.js 요율·국민연금 상한(월 659만)을 그대로 쓴다(규칙 3). 고소득자 보험료가 커지는 것을 막음.
   function empInsYear(g) {
     var BT = (typeof module !== 'undefined' && module.exports) ? require('./biz-tax-rules.js') : root.BizTaxRules;
-    return fl(Math.min(g, BT.PENSION_BASE.max * 12) * BT.PENSION_RATE[2026] + g * (BT.INS.health / 2 + BT.INS.ltc / 2 + BT.INS.unemp));
+    return fl(Math.min(g, BT.PENSION_BASE.max * 12) * BT.PENSION_RATE[2026] + g * (BT.INS.health / 2 + BT.LTC_RATE[2026] / 2 + BT.UNEMP_RATE[2026]));
   }
   function blank(v) { return v === undefined || v === null || v === ''; }
   function fl(x) { return Math.floor(x + 1e-6); }

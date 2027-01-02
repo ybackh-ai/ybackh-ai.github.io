@@ -1,8 +1,8 @@
 /*
  * 부가세·인건비·퇴직금·대표 보수·법인전환·실수령액 (순수 함수, 브라우저·Node 공용). 근거: docs/60 (법령 원문 2026-11-19 확인)
  * 소득세·법인세 세율은 tax-tools-rules.js(window.TaxTools)를 그대로 쓴다. 금액 입력 만원, 결과 원. 지방소득세는 실수령액 외에는 넣지 않는다.
- * 2026년 요율: 국민연금 각 4.75%(국민연금법 부칙 제20903호 제4조), 건강보험 7.19%(건보령 §44), 장기요양 0.9448%(장기요양령 §4),
- *   고용보험 실업급여 1.8%(각 0.9%)·고용안정 0.25~0.85%(징수령 §12). 산재보험은 업종별 고시라 입력받는다.
+ * 2026년 요율: 국민연금 각 4.75%(국민연금법 부칙 제20903호 제4조), 건강보험 7.19%(건보령 §44), 장기요양 0.9448%(장기요양령 §4, 2027년 0.9994%),
+ *   고용보험 실업급여 1.8%(각 0.9%, 2027년 2.0%·각 1.0%)·고용안정 0.25~0.85%(징수령 §12). 산재보험은 업종별 고시라 입력받는다.
  */
 (function (root) {
   'use strict';
@@ -11,9 +11,10 @@
   var VERSION = '2026-11-19';
   var MAN = 10000;
   // 국민연금 근로자·사용자 각자 요율: 2026 4.75%, 2027 5.0% (국민연금법 부칙 법률 제20903호 제4조, 2026-11-19 확인).
-  // 건강 7.19%·장기요양 0.9448%·고용 0.9%는 2027-01-01 시행본도 같음(국민건강보험법 시행령 제44조, 노인장기요양보험법 시행령 제4조, 보험료징수법 시행령 제12조, 2026-11-26 확인)
+  // 2027-01-01 시행본(2027-01-02 확인): 장기요양 0.9994%(노인장기요양보험법 시행령 제4조, 2026-12-29 개정), 실업급여 2.0%(보험료징수법 시행령 제12조, 2026-12-31 개정). 건강 7.19%는 같음(국민건강보험법 시행령 제44조)
   var PENSION_RATE = { 2026: 0.0475, 2027: 0.05 };
-  var INS = { pension: 0.0475, health: 0.0719, ltc: 0.009448, unemp: 0.009, stab: { u150: 0.0025, prio: 0.0045, u1000: 0.0065, over1000: 0.0085 } };
+  var LTC_RATE = { 2026: 0.009448, 2027: 0.009994 }, UNEMP_RATE = { 2026: 0.009, 2027: 0.01 };
+  var INS = { health: 0.0719, stab: { u150: 0.0025, prio: 0.0045, u1000: 0.0065, over1000: 0.0085 } };
   var VAT_RATE = { retail: 15, mfg: 20, lodging: 25, construction: 30, finance: 40, other: 30 };
   var VAT_RATE_LABEL = { retail: '소매업·음식점업·재생용 재료수집 판매업 15%', mfg: '제조업·농림어업·소화물 전문 운송업 20%', lodging: '숙박업 25%', construction: '건설업·운수 및 창고업·정보통신업 30%', finance: '금융보험 서비스·전문과학기술·사업시설관리·부동산 관련·부동산임대업 40%', other: '그 밖의 서비스업 30%' };
 
@@ -34,8 +35,9 @@
   // 국민연금 기준소득월액 하한·상한: 복지부고시 제2026-31호(2026년 7월분~2027년 6월분), 국민연금법 시행령 제5조제5항
   var PENSION_BASE = { min: 410000, max: 6590000 };
   function pensionBase(pay) { return Math.min(PENSION_BASE.max, Math.max(PENSION_BASE.min, pay)); }
-  function employeeIns(pay, pr) {
-    return { pension: fl(pensionBase(pay) * pr), health: fl(pay * INS.health / 2), ltc: fl(pay * INS.ltc / 2), emp: fl(pay * INS.unemp) };
+  function half(rate) { return Math.round(rate * 5e5) / 1e4; } // 반씩 내는 요율(%)
+  function employeeIns(pay, y) {
+    return { pension: fl(pensionBase(pay) * PENSION_RATE[y]), health: fl(pay * INS.health / 2), ltc: fl(pay * LTC_RATE[y] / 2), emp: fl(pay * UNEMP_RATE[y]) };
   }
 
   // 1. 부가가치세
@@ -88,22 +90,22 @@
     var m = num(input.monthly, '월 급여(세전)', { positive: true });
     var nt = num(input.nonTaxable, '월 비과세 수당', { optional: true });
     var acc = num(input.accidentPct, '산재보험료율', { optional: true });
-    var pr = PENSION_RATE[blank(input.year) ? 2026 : Number(input.year)];
+    var y = blank(input.year) ? 2026 : Number(input.year), pr = PENSION_RATE[y];
     if (!pr) r.errors.push('2026년 또는 2027년을 선택해 주세요.');
     if (!r.errors.length && nt > m) r.errors.push('비과세 수당이 월 급여보다 클 수 없습니다.');
     if (r.errors.length) { r.status = 'INVALID'; return r; }
     var pay = (m - nt) * MAN, gross = m * MAN;
     var stab = INS.stab[input.band] !== undefined ? INS.stab[input.band] : INS.stab.u150;
-    r.pension = fl(pensionBase(pay) * pr); r.pensionPct = pr * 100; r.health = fl(pay * INS.health / 2); r.ltc = fl(pay * INS.ltc / 2);
-    r.employment = fl(pay * (INS.unemp + stab)); r.accident = fl(pay * acc / 100);
+    r.pension = fl(pensionBase(pay) * pr); r.pensionPct = pr * 100; r.health = fl(pay * INS.health / 2); r.ltc = fl(pay * LTC_RATE[y] / 2); r.ltcPct = half(LTC_RATE[y]); r.unempPct = Math.round(UNEMP_RATE[y] * 1e4) / 100;
+    r.employment = fl(pay * (UNEMP_RATE[y] + stab)); r.accident = fl(pay * acc / 100);
     r.monthlyEmployer = r.pension + r.health + r.ltc + r.employment + r.accident;
     r.annualSalary = gross * 12; r.annualEmployer = r.monthlyEmployer * 12;
     r.severanceReserve = input.noSeverance ? 0 : gross;
     r.annualTotal = r.annualSalary + r.annualEmployer + r.severanceReserve;
     r.ratio = Math.round(r.annualTotal / r.annualSalary * 1000) / 10;
     r.status = 'OK';
-    r.basis.push('국민연금 사용자 부담 ' + r.pensionPct + '%(「국민연금법」 부칙 법률 제20903호 제4조: 2026년 4.75%, 2027년 5.0%), 건강보험 7.19%의 절반(「국민건강보험법 시행령」 제44조), 장기요양 0.9448%의 절반(「노인장기요양보험법 시행령」 제4조)');
-    r.basis.push('고용보험 실업급여 0.9% + 고용안정·직업능력개발 0.25~0.85%(「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」 제12조), 퇴직금 적립 = 1년에 30일분 평균임금(「근로자퇴직급여 보장법」 제8조)을 월 급여 1개월분으로 추정');
+    r.basis.push('국민연금 사용자 부담 ' + r.pensionPct + '%(「국민연금법」 부칙 법률 제20903호 제4조: 2026년 4.75%, 2027년 5.0%), 건강보험 7.19%의 절반(「국민건강보험법 시행령」 제44조), 장기요양 ' + r.ltcPct + '%(「노인장기요양보험법 시행령」 제4조: 전체 2026년 0.9448%, 2027년 0.9994%의 절반)');
+    r.basis.push('고용보험 실업급여 ' + r.unempPct + '%(2026년 0.9%, 2027년 1.0%) + 고용안정·직업능력개발 0.25~0.85%(「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」 제12조), 퇴직금 적립 = 1년에 30일분 평균임금(「근로자퇴직급여 보장법」 제8조)을 월 급여 1개월분으로 추정');
     r.notes.push('보험료는 비과세 수당을 뺀 보수에 요율을 곱해 원 단위로 계산했습니다. 국민연금은 2026년 7월~2027년 6월 기준소득월액 하한 41만원·상한 659만원을 적용했습니다. 기준소득월액의 천원 미만 절사와 고지액의 10원 미만 절사는 반영하지 않았습니다.');
     r.notes.push('산재보험료율은 업종마다 고용노동부 고시로 정해집니다. 근로복지공단 고지서의 요율을 넣으세요.');
     return r;
@@ -226,13 +228,13 @@
     var m = num(input.monthly, '월 급여(세전)', { positive: true });
     var nt = num(input.nonTaxable, '월 비과세 수당', { optional: true });
     var dep = num(input.dependents, '기본공제 인원(본인 포함)', { optional: true, def: 1 });
-    var pr = PENSION_RATE[blank(input.year) ? 2026 : Number(input.year)];
+    var y = blank(input.year) ? 2026 : Number(input.year), pr = PENSION_RATE[y];
     if (!pr) r.errors.push('2026년 또는 2027년을 선택해 주세요.');
     if (!r.errors.length && nt > m) r.errors.push('비과세 수당이 월 급여보다 클 수 없습니다.');
     if (r.errors.length) { r.status = 'INVALID'; return r; }
     dep = Math.max(1, Math.floor(dep));
     var pay = (m - nt) * MAN;
-    var ins = employeeIns(pay, pr); r.pensionPct = pr * 100;
+    var ins = employeeIns(pay, y); r.pensionPct = pr * 100; r.ltcPct = half(LTC_RATE[y]); r.unempPct = Math.round(UNEMP_RATE[y] * 1e4) / 100;
     r.pension = ins.pension; r.health = ins.health; r.ltc = ins.ltc; r.employment = ins.emp;
     r.monthlyInsurance = ins.pension + ins.health + ins.ltc + ins.emp;
     var g = pay * 12;
@@ -247,7 +249,7 @@
     r.monthlyNet = m * MAN - r.monthlyInsurance - r.monthlyTax;
     r.annualNet = r.monthlyNet * 12;
     r.status = 'OK';
-    r.basis.push('근로자 부담 국민연금 ' + r.pensionPct + '%(2026년 4.75%, 2027년 5.0%, 국민연금법 부칙 법률 제20903호 제4조), 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%');
+    r.basis.push('근로자 부담 국민연금 ' + r.pensionPct + '%(2026년 4.75%, 2027년 5.0%, 국민연금법 부칙 법률 제20903호 제4조), 건강보험 3.595%, 장기요양 ' + r.ltcPct + '%(2026년 0.4724%, 2027년 0.4997%), 고용보험 ' + r.unempPct + '%(2026년 0.9%, 2027년 1.0%)');
     r.basis.push('「소득세법」 제47조(근로소득공제), 제50조(기본공제 1명 150만원), 제51조의3(연금보험료공제), 제52조(건강·고용보험료 공제), 제55조(세율), 제59조(근로소득세액공제), 제59조의4제9항(표준세액공제 13만원), 지방소득세는 소득세의 10%');
     r.notes.push('결과의 월 소득세·지방소득세는 1년 세금(결정세액)을 12로 나눈 평균입니다. 회사가 매달 떼는 금액은 근로소득 간이세액표(「소득세법 시행령」 제194조·별표 2, 본인이 80%·120%를 고를 수도 있음)로 정해져 이 금액과 다를 수 있고, 차이는 연말정산 때 정산됩니다.');
     r.notes.push('자녀세액공제, 신용카드·의료비·교육비·월세 공제 등은 넣지 않았습니다. 넣으면 세금이 더 줄어듭니다.');
@@ -255,7 +257,7 @@
     return r;
   }
 
-  var api = { PENSION_BASE: PENSION_BASE, vatCalc: vatCalc, laborCost: laborCost, severancePay: severancePay, ownerPay: ownerPay, incorporation: incorporation, netSalary: netSalary, INS: INS, PENSION_RATE: PENSION_RATE, VAT_RATE_LABEL: VAT_RATE_LABEL, VERSION: VERSION };
+  var api = { PENSION_BASE: PENSION_BASE, vatCalc: vatCalc, laborCost: laborCost, severancePay: severancePay, ownerPay: ownerPay, incorporation: incorporation, netSalary: netSalary, INS: INS, PENSION_RATE: PENSION_RATE, LTC_RATE: LTC_RATE, UNEMP_RATE: UNEMP_RATE, VAT_RATE_LABEL: VAT_RATE_LABEL, VERSION: VERSION };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BizTaxRules = api;
 })(this);

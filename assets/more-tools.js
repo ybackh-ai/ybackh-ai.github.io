@@ -1160,7 +1160,7 @@
 
   E.register('labor-cost', {
     fields: [
-      { type: 'select', id: 'year', label: '적용 연도 (국민연금 요율)', options: (new Date(Date.now() + 9 * 3600000).getUTCFullYear() >= 2027 ? [['2027', '2027년 (국민연금 5.0%)'], ['2026', '2026년 (4.75%)']] : [['2026', '2026년 (국민연금 4.75%)'], ['2027', '2027년 (5.0%)']]) },
+      { type: 'select', id: 'year', label: '적용 연도 (4대보험 요율)', options: (new Date(Date.now() + 9 * 3600000).getUTCFullYear() >= 2027 ? [['2027', '2027년 (국민연금 5.0%)'], ['2026', '2026년 (4.75%)']] : [['2026', '2026년 (국민연금 4.75%)'], ['2027', '2027년 (5.0%)']]) },
       { type: 'two', items: [
         { type: 'number', id: 'monthly', label: '월 급여 (세전)', unit: '만원', placeholder: '예: 300' },
         { type: 'number', id: 'nonTaxable', label: '그중 비과세 수당 (식대 등)', unit: '만원', placeholder: '예: 20' }] },
@@ -1171,7 +1171,7 @@
     run: function (v) {
       var r = BT().laborCost(v);
       if (r.status === 'INVALID') return { r: r };
-      var body = table([['국민연금 (' + r.pensionPct + '%)', won(r.pension)], ['건강보험 (3.595%)', won(r.health)], ['장기요양 (0.4724%)', won(r.ltc)], ['고용보험', won(r.employment)], ['산재보험', won(r.accident)], ['회사 부담 4대보험 (월)', won(r.monthlyEmployer), true]]) +
+      var body = table([['국민연금 (' + r.pensionPct + '%)', won(r.pension)], ['건강보험 (3.595%)', won(r.health)], ['장기요양 (' + r.ltcPct + '%)', won(r.ltc)], ['고용보험', won(r.employment)], ['산재보험', won(r.accident)], ['회사 부담 4대보험 (월)', won(r.monthlyEmployer), true]]) +
         table([['연 급여', won(r.annualSalary)], ['연 4대보험 회사 부담', won(r.annualEmployer)], ['퇴직금 적립 (연, 추정)', won(r.severanceReserve)], ['연간 총 인건비', won(r.annualTotal), true]]);
       return { r: r, cls: 'not-target', title: '이 직원 1명에게 1년에 약 ' + won(r.annualTotal) + '이 듭니다', sub: '연봉의 ' + n(r.ratio) + '% · 4대보험 회사 부담 월 ' + won(r.monthlyEmployer), body: body, topic: 'tax', label: '급여·인건비 상담 신청' };
     }
@@ -1240,7 +1240,7 @@
 
   E.register('net-salary', {
     fields: [
-      { type: 'select', id: 'year', label: '적용 연도 (국민연금 요율)', options: (new Date(Date.now() + 9 * 3600000).getUTCFullYear() >= 2027 ? [['2027', '2027년 (국민연금 5.0%)'], ['2026', '2026년 (4.75%)']] : [['2026', '2026년 (국민연금 4.75%)'], ['2027', '2027년 (5.0%)']]) },
+      { type: 'select', id: 'year', label: '적용 연도 (4대보험 요율)', options: (new Date(Date.now() + 9 * 3600000).getUTCFullYear() >= 2027 ? [['2027', '2027년 (국민연금 5.0%)'], ['2026', '2026년 (4.75%)']] : [['2026', '2026년 (국민연금 4.75%)'], ['2027', '2027년 (5.0%)']]) },
       { type: 'two', items: [
         { type: 'number', id: 'monthly', label: '월 급여 (세전)', unit: '만원', placeholder: '예: 300', hint: '연봉이면 12로 나눠 넣습니다' },
         { type: 'number', id: 'nonTaxable', label: '그중 비과세 수당 (식대 등)', unit: '만원', placeholder: '예: 20' }] },
