@@ -156,12 +156,12 @@
     return r;
   }
 
-  // 3. 프리랜서 3.3%
+  // 3. 프리랜서 3.3%·2.2% (whRate: 2027년 지급분부터 2.2, 소득세법 제129조제1항제3호)
   var SIMPLE_LIMIT = { a: 6000, b: 3600, c: 2400 };
   function freelancerTax(input) {
     input = input || {};
     var r = base(), num = reader(r.errors);
-    var rev = num(input.revenue, '연 수입금액(3.3% 떼기 전 금액)', { positive: true });
+    var rev = num(input.revenue, '연 수입금액(세금 떼기 전 금액)', { positive: true });
     var method = input.method === 'books' ? 'books' : input.method === 'standard' ? 'standard' : 'simple';
     var sr = method === 'simple' ? num(input.simpleRate, '단순경비율', {}) : 0;
     var exp = method === 'books' ? num(input.expenses, '장부상 필요경비') : 0;
@@ -184,14 +184,16 @@
     r.taxBase = Math.max(0, r.income - 1500000 * dep - pen * MAN);
     r.tax = Math.max(0, TT.incomeTax(r.taxBase) - 70000);
     r.localTax = fl(r.tax * 0.1);
-    r.prepaidTotal = fl(R * 0.03) + fl(R * 0.003);
+    r.whRate = String(input.whRate) === '2.2' ? 2.2 : 3.3;
+    r.prepaidTotal = r.whRate === 2.2 ? fl(R * 0.02) + fl(R * 0.002) : fl(R * 0.03) + fl(R * 0.003);
     r.refund = r.prepaidTotal - r.tax - r.localTax;
     if (prev !== null) r.simpleEligible = prev < SIMPLE_LIMIT[input.group in SIMPLE_LIMIT ? input.group : 'c'];
     r.status = r.refund >= 0 ? 'REFUND' : 'PAY';
-    r.basis.push('「소득세법」 제55조(세율), 제50조(기본공제), 제51조의3(연금보험료 공제), 제59조의4제9항제2호(근로소득 없는 사람 표준세액공제 7만원), 제129조제1항제3호(사업소득 원천징수 3%)');
+    r.basis.push('「소득세법」 제55조(세율), 제50조(기본공제), 제51조의3(연금보험료 공제), 제59조의4제9항제2호(근로소득 없는 사람 표준세액공제 7만원), 제129조제1항제3호(사업소득 원천징수 2026년까지 3%, 2027년 지급분부터 2%)');
     r.basis.push('「소득세법 시행령」 제143조제3항(기준경비율·단순경비율 추계 방법), 제4항(단순경비율 대상: 신규 사업자 또는 직전 연도 수입 6천만원·3,600만원·2,400만원 미만)');
     r.basis.push('「소득세법 시행령」 제143조제3항제1호 단서, 시행규칙 제67조(기준경비율 소득금액 상한 = 단순경비율 소득금액 × 2.8, 복식부기의무자 3.4, 2027년 귀속까지)');
     r.notes.push('단순경비율·기준경비율은 업종코드별로 국세청이 매년 고시합니다(홈택스에서 업종코드로 조회). 기준경비율 방식에서 단순경비율도 넣으면 배율 상한을 적용합니다.' + (r.capped ? ' 이번 계산은 상한이 적용됐습니다.' : ''));
+    if (r.whRate === 2.2) r.notes.push('2.2%는 미리 떼는 금액만 줄어든 것이고 1년 세금은 그대로입니다. 그래서 3.3%일 때보다 환급이 줄거나 더 낼 금액이 생길 수 있습니다.');
     r.notes.push('해당 연도 수입이 복식부기의무 기준 이상이면 장부를 쓰지 않을 때 가산세가 붙을 수 있고, 다른 종합소득(근로소득 등)이 있으면 합산해 세율이 달라집니다.');
     return r;
   }

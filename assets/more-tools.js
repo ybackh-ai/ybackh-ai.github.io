@@ -1318,7 +1318,8 @@
 
   E.register('freelancer-tax', {
     fields: [
-      { type: 'number', id: 'revenue', label: '연 수입금액 (3.3% 떼기 전)', unit: '만원', placeholder: '예: 3000' },
+      { type: 'number', id: 'revenue', label: '연 수입금액 (세금 떼기 전)', unit: '만원', placeholder: '예: 3000' },
+      { type: 'select', id: 'whRate', label: '받을 때 떼인 세율', options: [['3.3', '3.3% (2026년까지 받은 돈, 의료보건·보험모집·방문판매 등)'], ['2.2', '2.2% (2027년 1월부터 받은 돈)']] },
       { type: 'radio', id: 'method', label: '경비 계산 방법', options: [['simple', '단순경비율 (소규모·신규)'], ['standard', '기준경비율 (증빙 있는 주요경비 + 기준경비율)'], ['books', '장부 (실제 경비)']] },
       { type: 'number', id: 'simpleRate', label: '단순경비율 (업종코드별 국세청 고시)', unit: '%', placeholder: '예: 64.1', step: '0.1', when: function (v) { return v.method !== 'books'; }, hint: '기준경비율 방식에서도 넣으면 배율 상한을 적용합니다' },
       { type: 'two', id: 'stdBox', when: function (v) { return v.method === 'standard'; }, items: [
@@ -1337,7 +1338,7 @@
     run: function (v) {
       var r = PT().freelancerTax(v);
       if (r.status === 'INVALID') return { r: r };
-      var body = table([['사업소득금액', won(r.income)], ['과세표준', won(r.taxBase)], ['종합소득세 (표준세액공제 7만원 반영)', won(r.tax)], ['지방소득세', won(r.localTax)], ['이미 떼인 3.3%', won(r.prepaidTotal)], [r.refund >= 0 ? '돌려받을 금액' : '더 낼 금액', won(Math.abs(r.refund)), true], r.simpleEligible !== undefined ? ['단순경비율 대상', r.simpleEligible ? '해당 (직전 수입 기준 미만)' : '아님 → 기준경비율 또는 장부'] : null]);
+      var body = table([['사업소득금액', won(r.income)], ['과세표준', won(r.taxBase)], ['종합소득세 (표준세액공제 7만원 반영)', won(r.tax)], ['지방소득세', won(r.localTax)], ['이미 떼인 ' + r.whRate + '%', won(r.prepaidTotal)], [r.refund >= 0 ? '돌려받을 금액' : '더 낼 금액', won(Math.abs(r.refund)), true], r.simpleEligible !== undefined ? ['단순경비율 대상', r.simpleEligible ? '해당 (직전 수입 기준 미만)' : '아님 → 기준경비율 또는 장부'] : null]);
       return { r: r, cls: r.refund >= 0 ? 'target' : 'not-target', title: r.refund >= 0 ? '5월 신고로 약 ' + won(r.refund) + '을 돌려받을 수 있습니다' : '5월 신고 때 약 ' + won(-r.refund) + '을 더 내야 합니다', sub: '다른 소득이 없을 때 기준', body: body, topic: 'tax', label: '종합소득세 신고 상담 신청' };
     }
   });
@@ -1818,7 +1819,7 @@
       { type: 'two', items: [
         { type: 'number', id: 'dependents', label: '기본공제 인원 (본인 포함)', unit: '명', placeholder: '1' },
         { type: 'number', id: 'otherDeduction', label: '그 밖의 소득공제 (국민연금·건보료·카드 등)', unit: '만원' }] },
-      { type: 'number', id: 'prepaid', label: '이미 낸 소득세 (연말정산 결정세액 + 3.3% 중 3% + 중간예납)', unit: '만원' }
+      { type: 'number', id: 'prepaid', label: '이미 낸 소득세 (연말정산 결정세액 + 원천징수된 사업소득세(지방소득세 제외) + 중간예납)', unit: '만원' }
     ],
     run: function (v) {
       var r = P3().incomeTax(v);

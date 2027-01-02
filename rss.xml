@@ -6,7 +6,133 @@
 <description>공인회계사가 만든 무료 회계·세무 계산기, 기준서 해설, 칼럼</description>
 <language>ko</language>
 <atom:link href="https://cpatool.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
+<item>
+<title>프리랜서 2.2%(2026년까지 3.3%)와 강연료 8.8%, 무엇이 다른가요 — 원천징수 정리</title>
+<link>https://cpatool.co.kr/column-freelancer-tax.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-freelancer-tax.html</guid>
+<description>프리랜서 사업소득 2.2%(2026년까지 3.3%), 일시적 강연료 기타소득 8.8%, 이자·배당 15.4% 원천징수 계산 방법과 세후 금액 역산을 정리했습니다.</description>
+<pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>연결재무제표 작성 대상 확인</title>
+<link>https://cpatool.co.kr/consolidation.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/consolidation.html</guid>
+<description>종속회사가 있으면 연결재무제표를 작성해야 하는지, 외감법과 회계기준의 지배력 판단 요소로 확인합니다.</description>
+<pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>블로그 글 모음, 공인회계사의 회계·세금 노트</title>
+<link>https://cpatool.co.kr/blog.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/blog.html</guid>
+<description>공인회계사가 쓰는 네이버 블로그 글을 주제별로 모았습니다. 연말정산, 법인세, 외부감사, 공시 읽기, 스타트업 투자 글을 보고 댓글을 남길 수 있습니다.</description>
+<pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>선급비용·미지급비용 기간 배분 계산기</title>
+<link>https://cpatool.co.kr/accrual-prepaid.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/accrual-prepaid.html</guid>
+<description>보험료·임차료처럼 미리 낸 비용(선급비용)과 이자처럼 나중에 낼 비용(미지급비용)을 결산일 기준 월할·일할로 나눠 당기 비용과 잔액을 계산합니다.</description>
+<pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>유튜브 영상 전체 목록, 회계사 채널 4개 재생목록별 모음</title>
+<link>https://cpatool.co.kr/youtube.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/youtube.html</guid>
+<description>공인회계사가 운영하는 유튜브 채널 4개(CPA TOOL, 공시 읽는 회계사, 창업자 재무 과외, 회계사가 본 뉴스)의 영상을 재생목록별로 모았습니다. 세금 계산, 연말정산, 공시 읽기, 투자계약서, 기업 흥망사 영상을 한 곳에서 찾을 수 있습니다.</description>
+<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>배당가능이익 계산기, 최대 배당액과 자기주식 취득 한도 (상법 제462조)</title>
+<link>https://cpatool.co.kr/distributable-profit.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/distributable-profit.html</guid>
+<description>상법 제462조 배당가능이익, 제458조 이익준비금 적립을 반영한 최대 현금배당액, 제341조 자기주식 취득가액 한도를 계산합니다.</description>
+<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>2026 법인세율 표 10·20·22·25%, 과세표준 3억이면 법인세 4,000만원</title>
+<link>https://cpatool.co.kr/column-corp-tax-2026.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-corp-tax-2026.html</guid>
+<description>2026년 법인세율은 과세표준 2억원 이하 10%, 200억원 이하 20%, 3,000억원 이하 22%, 그 초과 25%입니다. 과세표준 3억원이면 산출세액 4,000만원이고, 성실신고확인 소규모 법인은 첫 구간부터 20%입니다. 계산기로 바로 확인하세요.</description>
+<pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>외부감사 대상 판정기 (2026) — 자산·매출·부채·종업원 기준 확인</title>
+<link>https://cpatool.co.kr/audit-check.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/audit-check.html</guid>
+<description>직전 사업연도 자산·부채·매출액·종업원 수로 외부감사 대상 여부를 외감법 시행령 제5조 기준으로 확인합니다.</description>
+<pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>수익인식 기준, 매출은 계약·납품·입금 중 언제 잡나요? (K-IFRS 1115)</title>
+<link>https://cpatool.co.kr/kifrs-revenue.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/kifrs-revenue.html</guid>
+<description>매출을 계약·납품·입금 중 언제 잡는지, 선수금과 계약부채, 설치·유지보수 구분, 소프트웨어·구독 매출, 첫 외부감사와 상장 심사에서 자주 보는 유형을 K-IFRS 제1115호와 일반기업회계기준 16장 기준으로 정리했습니다.</description>
+<pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>유효이자율 계산기, 사채·차입금 상각표 자동 계산</title>
+<link>https://cpatool.co.kr/effective-interest.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/effective-interest.html</guid>
+<description>액면금액·표면이자율·만기·시장이자율만 넣으면 유효이자율과 기간별 이자비용, 할인·할증발행차금 상각표가 바로 나옵니다. 거래원가도 반영합니다. 무료이고 회원가입이 없습니다(K-IFRS 1109, 일반기업회계기준 6장).</description>
+<pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>자본잠식 해소 방법, 무상감자와 유상증자는 무엇이 다를까?</title>
+<link>https://cpatool.co.kr/column-capital-impairment-fix.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-capital-impairment-fix.html</guid>
+<description>자본잠식률 계산(자본금 10억원·자본총계 3억원이면 70%)과 해소 방법인 무상감자(결손보전 감자, 상법 제438조·제439조)와 유상증자의 차이, 무상감자만으로는 자본 총액이 늘지 않는 이유를 정리했습니다.</description>
+<pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>자본잠식 뜻과 자본잠식률 계산기, 자본금 5억에 자본총계 2억이면 60%</title>
+<link>https://cpatool.co.kr/capital-impairment.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/capital-impairment.html</guid>
+<description>자본잠식은 적자가 쌓여 자본총계가 자본금보다 작아진 상태입니다. 자본금과 자본총계만 넣으면 자본잠식률, 부분잠식·전액잠식, 채무초과 여부를 바로 계산합니다. 회원가입 없이 무료입니다.</description>
+<pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>리스부채 계산 방법과 예시, 월세 200만원이면 부채 약 6,501만원</title>
+<link>https://cpatool.co.kr/column-lease-liability.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-lease-liability.html</guid>
+<description>리스부채는 앞으로 낼 리스료를 이자율로 할인한 현재가치입니다. 월 200만원·36회·연 5% 예시로 리스부채 약 6,501만원, 사용권자산 약 6,701만원, 첫해 비용 2,510만원이 나오는 과정과 단기리스 면제를 정리했습니다(K-IFRS 제1116호).</description>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>2026년 외부감사 대상 기준 총정리, 우리 회사도 감사받아야 할까?</title>
+<link>https://cpatool.co.kr/column-audit-2026.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-audit-2026.html</guid>
+<description>외부감사 대상 기준(자산 500억·120억, 부채 70억, 매출 100억, 종업원 100명)과 판단 시점, 감사인 선임 기한을 정리했습니다.</description>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>비상장기업 재무제표 조회 방법, DART 감사보고서와 모회사 공시로 찾기</title>
+<link>https://cpatool.co.kr/column-unlisted-financials.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-unlisted-financials.html</guid>
+<description>비상장기업(비상장회사) 재무제표를 무료로 조회하는 순서입니다. 외부감사 대상이면 DART 감사보고서, 상장사의 자회사면 모회사 보고서 주석의 종속기업 요약 재무정보, 증자·감자·채무보증 공시까지 정리했습니다.</description>
+<pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>이자보상배율(이자보상비율) 계산 방법, 1배 미만이면 위험한가요?</title>
+<link>https://cpatool.co.kr/column-interest-coverage.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-interest-coverage.html</guid>
+<description>이자보상배율 = 영업이익 ÷ 이자비용입니다. 영업이익 3억원, 이자비용 2억원이면 1.5배입니다. 1배 미만의 의미와 부채비율·유동비율과 함께 보는 법을 정리했습니다.</description>
+<pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>질문하기, 공인회계사에게 회계·세금 질문 남기기</title>
+<link>https://cpatool.co.kr/ask.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/ask.html</guid>
+<description>로그인 없이 회계·세금·외부감사·스타트업 투자 질문을 남기면 공인회계사가 확인한 뒤 답변을 붙이는 공개 질문 게시판입니다.</description>
+<pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+</item>
+<item>
+<title>퇴직급여충당금(충당부채) 계산 방법, 직원 3명이면 얼마를 쌓을까?</title>
+<link>https://cpatool.co.kr/column-retirement-provision.html</link>
+<guid isPermaLink="true">https://cpatool.co.kr/column-retirement-provision.html</guid>
+<description>퇴직급여충당금(퇴직급여충당부채)은 결산일에 전 직원이 한꺼번에 퇴직한다고 보고 계산한 퇴직금 추계액입니다. 직원 3명 예시(추계액 2,750만원, 당기 설정 750만원)와 1년 미만 근로자 제외, 세법상 손금 한도 0%를 정리했습니다.</description>
+<pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+</item>
 <item>
 <title>부가세 확정신고 1월 25일까지, 매출 1억·매입 6천이면 부가세는 얼마?</title>
 <link>https://cpatool.co.kr/column-vat-final-return.html</link>
@@ -20,20 +146,6 @@
 <guid isPermaLink="true">https://cpatool.co.kr/column-depreciation-tax-limit.html</guid>
 <description>법인세법상 감가상각 상각범위액을 정률법과 정액법으로 계산하는 방법(「법인세법 시행령」 제26조, 시행규칙 별표4·5), 비품 1,000만원을 7월에 샀을 때 첫해 한도 225만 5,000원이 나오는 예시, 상각부인과 시인부족을 정리했습니다.</description>
 <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>블로그 글 모음, 공인회계사의 회계·세금 노트</title>
-<link>https://cpatool.co.kr/blog.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/blog.html</guid>
-<description>공인회계사가 쓰는 네이버 블로그 글을 주제별로 모았습니다. 연말정산, 법인세, 외부감사, 공시 읽기, 스타트업 투자 글을 보고 댓글을 남길 수 있습니다.</description>
-<pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>유튜브 영상 전체 목록, 회계사 채널 4개 재생목록별 모음</title>
-<link>https://cpatool.co.kr/youtube.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/youtube.html</guid>
-<description>공인회계사가 운영하는 유튜브 채널 4개(CPA TOOL, 공시 읽는 회계사, 창업자 재무 과외, 회계사가 본 뉴스)의 영상을 재생목록별로 모았습니다. 세금 계산, 연말정산, 공시 읽기, 투자계약서, 기업 흥망사 영상을 한 곳에서 찾을 수 있습니다.</description>
-<pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
 <title>손실충당금 계산 방법, 매출채권 8억 5천만원이면 충당금은 얼마? (연령분석)</title>
@@ -54,13 +166,6 @@
 <link>https://cpatool.co.kr/privacy.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/privacy.html</guid>
 <description>회계사가 만든 회계·세무 계산기 사이트의 개인정보처리방침. 상담 신청 정보의 처리 목적, 항목, 보유 기간을 안내합니다.</description>
-<pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>질문하기, 공인회계사에게 회계·세금 질문 남기기</title>
-<link>https://cpatool.co.kr/ask.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/ask.html</guid>
-<description>로그인 없이 회계·세금·외부감사·스타트업 투자 질문을 남기면 공인회계사가 확인한 뒤 답변을 붙이는 공개 질문 게시판입니다.</description>
 <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
@@ -347,7 +452,7 @@
 <title>월세 세액공제 계산기 (2026 연말정산, 15·17%)</title>
 <link>https://cpatool.co.kr/rent-credit.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/rent-credit.html</guid>
-<description>총급여와 월세를 넣으면 월세 세액공제(총급여 5,500만원 이하 17%, 8천만원 이하 15%, 연 1천만원 한도)와 지방소득세까지 줄어드는 세금을 계산합니다.</description>
+<description>총급여와 월세를 넣으면 월세 세액공제(총급여 5,500만원 이하 17%, 8천만원 이하 15%, 2026년 지급분 연 1천만원·2027년부터 1,400만원 한도)와 지방소득세까지 줄어드는 세금을 계산합니다.</description>
 <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
@@ -512,13 +617,6 @@
 <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
 </item>
 <item>
-<title>수익인식 기준, 매출은 계약·납품·입금 중 언제 잡나요? (K-IFRS 1115)</title>
-<link>https://cpatool.co.kr/kifrs-revenue.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-revenue.html</guid>
-<description>매출을 계약·납품·입금 중 언제 잡는지, 선수금과 계약부채, 설치·유지보수 구분, 소프트웨어·구독 매출, 첫 외부감사와 상장 심사에서 자주 보는 유형을 K-IFRS 제1115호와 일반기업회계기준 16장 기준으로 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
 <title>퇴직급여 회계처리, 퇴직급여충당부채는 얼마나 쌓나요? (K-IFRS 1019, 일반기업회계기준 21장)</title>
 <link>https://cpatool.co.kr/kifrs-retirement-benefit.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/kifrs-retirement-benefit.html</guid>
@@ -607,104 +705,6 @@
 <link>https://cpatool.co.kr/kifrs-intangible-dev.html</link>
 <guid isPermaLink="true">https://cpatool.co.kr/kifrs-intangible-dev.html</guid>
 <description>개발비를 자산으로 잡으려면 6가지 요건을 모두 충족해야 합니다(K-IFRS 제1038호 문단 57, 일반기업회계기준 11.20). 연구단계와 개발단계 구분, 비용 처리한 지출의 재자산화 금지, 상각과 20년 한도, 1억원 프로젝트 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>자산손상 기준서 해설, 손상검사는 언제 해야 하나요? (K-IFRS 1036, 일반기업회계기준 20장)</title>
-<link>https://cpatool.co.kr/kifrs-impairment.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-impairment.html</guid>
-<description>손상검사 시기와 징후(K-IFRS 제1036호 문단 9·10·12, 일반기업회계기준 20.4), 회수가능액(문단 18·33·59), 영업권 손상과 배분(문단 80·104), 손상차손 환입(문단 124, 20.22·20.23), 현금창출단위 50억원 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>매각예정자산·중단영업 기준서 해설, 사업부를 팔기로 하면 무엇이 바뀌나요? (K-IFRS 1105, 일반기업회계기준 28장)</title>
-<link>https://cpatool.co.kr/kifrs-held-for-sale.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-held-for-sale.html</guid>
-<description>매각예정 분류 요건(K-IFRS 제1105호 문단 6·7·8), 측정과 감가상각 중단(문단 15·25), 중단영업의 정의와 표시(문단 32·33), 일반기업회계기준의 중단사업(28.2·28.3·28.5·28.11·28.12·28.19)과 중소기업 특례(31.13), 50억원 사업부 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>정부보조금 회계처리, 받은 지원금은 수익인가요? (K-IFRS 1020, 일반기업회계기준 17장)</title>
-<link>https://cpatool.co.kr/kifrs-gov-grant.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-gov-grant.html</guid>
-<description>정부보조금 인식 시점(K-IFRS 제1020호 문단 7, 일반기업회계기준 17.2), 손익 인식 방식(문단 12·20, 17.3), 자산관련보조금 표시(문단 24·26, 17.5 차감 표시), 수익관련보조금(문단 29, 17.6·17.7), 상환(문단 32, 17.8), 장비 1억원 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>계속기업 가정 기준서 해설, 자본잠식 회사는 감사의견이 어떻게 되나요? (K-IFRS 1001, 일반기업회계기준 2장)</title>
-<link>https://cpatool.co.kr/kifrs-going-concern.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-going-concern.html</guid>
-<description>경영진의 계속기업 평가 의무와 12개월 기간(K-IFRS 제1001호 문단 25·26, 일반기업회계기준 2.5), 중요한 불확실성 공시, 계속기업으로 볼 수 없는 경우(제1010호 문단 14), 감사보고서와의 관계를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>외화환산 기준서 해설, 달러 채권은 결산 때 어떻게 바꾸나요? (K-IFRS 1021, 일반기업회계기준 23장)</title>
-<link>https://cpatool.co.kr/kifrs-fx.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-fx.html</guid>
-<description>외화거래 최초 기록(K-IFRS 제1021호 문단 21, 일반기업회계기준 23.8), 화폐성·비화폐성 항목 구분(문단 16), 결산 환산과 외환차이(문단 23·28, 23.9·23.10), 선급금·선수금(23.8의2), 해외 자회사 환산과 기타포괄손익(문단 39), 10만 달러 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>K-IFRS 최초 도입 기준서 해설, 상장 준비 회사는 언제부터 바꾸나요? (K-IFRS 1101)</title>
-<link>https://cpatool.co.kr/kifrs-first-adoption.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-first-adoption.html</guid>
-<description>K-IFRS 전환일과 개시 재무상태표(K-IFRS 제1101호 문단 6·10·11), 소급 적용 원칙과 추정치(문단 7·14), 면제조항과 간주원가(문단 18, D5), 최초 재무제표의 비교 표시(문단 21)와 전환 영향 설명(문단 23·24)을 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>공정가치 측정 기준서 해설, 시장가격이 없으면 공정가치는 어떻게 정하나요? (K-IFRS 1113)</title>
-<link>https://cpatool.co.kr/kifrs-fair-value.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-fair-value.html</guid>
-<description>공정가치의 정의와 유출가격(K-IFRS 제1113호 문단 9·24), 주된 시장과 거래원가(문단 16·25), 시장참여자 가정과 최고 최선의 사용(문단 22·27), 세 가지 가치평가기법(문단 62·67), 공정가치 서열체계 수준 1·2·3(문단 72·76·81·86)을 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>손실충당금(대손충당금) 계산, 기대신용손실은 어떻게 잡나요? (K-IFRS 1109)</title>
-<link>https://cpatool.co.kr/kifrs-expected-credit-loss.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-expected-credit-loss.html</guid>
-<description>손실충당금(대손충당금)을 세법 한도가 아니라 예상 손실로 쌓는 이유, 매출채권 간편법과 충당금 설정률표, 채권 10억원 예시, 제각까지 K-IFRS 제1109호와 일반기업회계기준 6장 기준으로 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>보고기간후사건 기준서 해설, 결산일 뒤에 생긴 일도 반영하나요? (K-IFRS 1010, 일반기업회계기준 24장)</title>
-<link>https://cpatool.co.kr/kifrs-events-after.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-events-after.html</guid>
-<description>보고기간후사건의 정의와 두 유형(K-IFRS 제1010호 문단 3, 일반기업회계기준 24.3), 수정을 요하는 사건의 예(문단 8·9), 수정하지 않는 사건과 공시(문단 10·11·21), 결산일 뒤 결의한 배당(문단 12), 계속기업(문단 14), 발행승인일 공시(문단 17)를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>자본 회계처리, 자기주식과 감자는 어떻게 처리하나요? (K-IFRS 1032, 일반기업회계기준 15장)</title>
-<link>https://cpatool.co.kr/kifrs-equity.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-equity.html</guid>
-<description>자기주식 취득·처분의 회계처리(K-IFRS 제1032호 문단 33·35, 일반기업회계기준 15.8·15.9), 상법상 취득 한도와 절차(상법 제341조제1항·제2항), 소각·감자(15.11·15.14), 자기주식처분이익이 손익이 아닌 이유, 1억원 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>투자주식 회계처리, 비상장 스타트업 지분은 얼마로 평가하나요? (K-IFRS 1109, 일반기업회계기준 6장)</title>
-<link>https://cpatool.co.kr/kifrs-equity-investment.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-equity-investment.html</guid>
-<description>지분상품 투자의 분류와 측정(K-IFRS 제1109호 문단 4.1.4·5.7.5·5.7.6, B5.7.1), 비상장주식 원가 측정 가능 범위(B5.2.3·B5.2.4), 일반기업회계기준의 단기매매·매도가능증권(6.22·6.27·6.30·6.31)과 중소기업 특례(31.5), 2억원 투자 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>주당이익 기준서 해설, EPS는 어떻게 계산하나요? (K-IFRS 1033, 일반기업회계기준 26장)</title>
-<link>https://cpatool.co.kr/kifrs-eps.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-eps.html</guid>
-<description>주당이익을 공시하는 회사(K-IFRS 제1033호 문단 2), 기본주당이익 계산(문단 10·12·19), 무상증자·주식분할 소급 조정(문단 26·64), 희석주당이익(문단 31·41), 일반기업회계기준 26장(기본주당이익만), 유상증자 예시를 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>온실가스 배출권 회계처리, 무상할당 배출권은 0원인가요? (일반기업회계기준 33장)</title>
-<link>https://cpatool.co.kr/kifrs-emission.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-emission.html</guid>
-<description>배출권의 자산 인식 요건과 최초 측정(일반기업회계기준 33.2·33.3), 의무 이행 목적과 매매 목적의 구분(33.4), 이행 목적 배출권의 후속 측정과 손상(33.5·33.6), 배출부채의 인식과 측정(33.7·33.8)을 정리했습니다.</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-</item>
-<item>
-<title>파생상품·위험회피회계 기준서 해설, 수출 회사 환헤지는 어떻게 처리하나요? (K-IFRS 1109, 일반기업회계기준 6장)</title>
-<link>https://cpatool.co.kr/kifrs-derivatives-hedge.html</link>
-<guid isPermaLink="true">https://cpatool.co.kr/kifrs-derivatives-hedge.html</guid>
-<description>파생상품의 공정가치 평가(K-IFRS 제1109호 문단 4.1.4, 일반기업회계기준 6.39·6.40), 위험회피회계의 목적과 적용 조건(문단 6.1.1·6.4.1, 6.66), 공정가치위험회피와 현금흐름위험회피(문단 6.5.2·6.5.8·6.5.11), 중소기업 특례(31.4)를 정리했습니다.</description>
 <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
 </item>
 </channel>
